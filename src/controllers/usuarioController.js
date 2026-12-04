@@ -1,9 +1,6 @@
 
 const usuarioModel = require("../models/usuarioModel");
-const bcrypt = require("bcrypt");
 const { gerarToken } = require("../middleware/autenticacao");
-
-const RODADAS_BCRYPT = 12;
 
 function validarEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -26,14 +23,7 @@ function resolverTipoUsuario(tipo) {
     return null;
 }
 
-async function verificarSenha(senhaInformada, senhaArmazenada) {
-    if (
-        typeof senhaArmazenada === "string" &&
-        senhaArmazenada.startsWith("$2")
-    ) {
-        return bcrypt.compare(senhaInformada, senhaArmazenada);
-    }
-
+function verificarSenha(senhaInformada, senhaArmazenada) {
     return senhaInformada === senhaArmazenada;
 }
 
@@ -60,9 +50,9 @@ async function cadastrar(req, res) {
             });
         }
 
-        if (typeof senha !== "string" || senha.length < 8 || senha.length > 72) {
+        if (typeof senha !== "string" || senha.length < 8 || senha.length > 50) {
             return res.status(400).json({
-                mensagem: "A senha deve possuir entre 8 e 72 caracteres."
+                mensagem: "A senha deve possuir entre 8 e 50 caracteres."
             });
         }
 
@@ -72,12 +62,10 @@ async function cadastrar(req, res) {
             });
         }
 
-        const senhaHash = await bcrypt.hash(senha, RODADAS_BCRYPT);
-
         const resultado = await usuarioModel.cadastrar(
             nome,
             email,
-            senhaHash,
+            senha,
             telefone,
             tipoResolvido.id
         );
@@ -136,7 +124,7 @@ async function autenticar(req, res) {
 
         const usuario = usuarios[0];
 
-        const senhaValida = await verificarSenha(
+        const senhaValida = verificarSenha(
             senha,
             usuario.senha
         );
@@ -145,19 +133,6 @@ async function autenticar(req, res) {
             return res.status(401).json({
                 mensagem: "E-mail ou senha inválidos."
             });
-        }
-
-        // Migra senhas antigas para bcrypt após login válido.
-        if (!usuario.senha.startsWith("$2")) {
-            const senhaHash = await bcrypt.hash(
-                senha,
-                RODADAS_BCRYPT
-            );
-
-            await usuarioModel.atualizarSenha(
-                usuario.idUsuario,
-                senhaHash
-            );
         }
 
         const token = gerarToken(usuario.idUsuario);
@@ -271,10 +246,10 @@ async function alterarMinhaSenha(req, res) {
         if (
             typeof novaSenha !== "string" ||
             novaSenha.length < 8 ||
-            novaSenha.length > 72
+            novaSenha.length > 50
         ) {
             return res.status(400).json({
-                mensagem: "A nova senha deve possuir entre 8 e 72 caracteres."
+                mensagem: "A nova senha deve possuir entre 8 e 50 caracteres."
             });
         }
 
@@ -288,7 +263,7 @@ async function alterarMinhaSenha(req, res) {
             });
         }
 
-        const senhaValida = await verificarSenha(
+        const senhaValida = verificarSenha(
             senhaAtual,
             credenciais[0].senha
         );
@@ -299,14 +274,9 @@ async function alterarMinhaSenha(req, res) {
             });
         }
 
-        const senhaHash = await bcrypt.hash(
-            novaSenha,
-            RODADAS_BCRYPT
-        );
-
         await usuarioModel.atualizarSenha(
             req.usuarioId,
-            senhaHash
+            novaSenha
         );
 
         return res.status(200).json({
@@ -343,7 +313,7 @@ async function excluirMinhaConta(req, res) {
             });
         }
 
-        const senhaValida = await verificarSenha(
+        const senhaValida = verificarSenha(
             senha,
             credenciais[0].senha
         );
