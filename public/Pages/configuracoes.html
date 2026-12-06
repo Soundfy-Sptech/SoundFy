@@ -69,7 +69,7 @@
 
         <section class="layout-configuracoes">
             <nav class="nav-configuracoes">
-    <a class="ativo" href="#conta">Minha conta</a>
+    <a class="ativo" href="#conta" data-i18n="configuracoes.accountTab">Minha conta</a>
                 <a href="#aparencia" data-i18n="configuracoes.appearanceTab"></a>
                 <a href="#dados" data-i18n="configuracoes.dataTab"></a>
                 <a href="#notificacoes" data-i18n="configuracoes.notificationsTab"></a>
@@ -80,15 +80,15 @@
 <article class="painel cartao-configuracoes" id="conta">
     <div class="painel-cabecalho">
         <div>
-            <p>PERFIL PESSOAL</p>
-            <h2>Minha conta</h2>
-            <span>Gerencie seus dados pessoais e sua segurança.</span>
+            <p data-i18n="configuracoes.personalProfile">PERFIL PESSOAL</p>
+            <h2 data-i18n="configuracoes.myAccount">Minha conta</h2>
+            <span data-i18n="configuracoes.accountDescription">Gerencie seus dados pessoais e sua segurança.</span>
         </div>
     </div>
 
     <form id="form-conta" class="formulario">
         <label class="completo">
-            Nome
+            <span data-i18n="configuracoes.name">Nome</span>
             <input
                 id="conta-nome"
                 type="text"
@@ -98,7 +98,7 @@
         </label>
 
         <label>
-            E-mail
+            <span data-i18n="configuracoes.email">E-mail</span>
             <input
                 id="conta-email"
                 type="email"
@@ -108,7 +108,7 @@
         </label>
 
         <label>
-            Telefone
+            <span data-i18n="configuracoes.phone">Telefone</span>
             <input
                 id="conta-telefone"
                 type="tel"
@@ -117,25 +117,25 @@
         </label>
 
         <label class="completo">
-            Tipo de usuário
+            <span data-i18n="configuracoes.userType">Tipo de usuário</span>
             <input id="conta-tipo" type="text" disabled>
         </label>
 
         <p id="conta-status" class="completo" role="status"></p>
 
         <div class="salvar completo">
-            <button class="primario" type="submit">
+            <button class="primario" type="submit" data-i18n="configuracoes.saveChanges">
                 Salvar alterações
             </button>
         </div>
     </form>
 
     <div style="border-top:1px solid var(--borda); margin-top:24px; padding-top:20px;">
-        <h3>Alterar senha</h3>
+        <h3 data-i18n="configuracoes.changePassword">Alterar senha</h3>
 
         <form id="form-senha" class="formulario">
             <label>
-                Senha atual
+                <span data-i18n="configuracoes.currentPassword">Senha atual</span>
                 <input
                     id="senha-atual"
                     type="password"
@@ -145,12 +145,12 @@
             </label>
 
             <label>
-                Nova senha
+                <span data-i18n="configuracoes.newPassword">Nova senha</span>
                 <input
                     id="senha-nova"
                     type="password"
                     minlength="8"
-                    maxlength="72"
+                    maxlength="50"
                     autocomplete="new-password"
                     required
                 >
@@ -159,7 +159,7 @@
             <p id="senha-status" class="completo" role="status"></p>
 
             <div class="salvar completo">
-                <button class="primario" type="submit">
+                <button class="primario" type="submit" data-i18n="configuracoes.changePassword">
                     Alterar senha
                 </button>
             </div>
@@ -167,12 +167,12 @@
     </div>
 
     <div style="border-top:1px solid var(--borda); margin-top:24px; padding-top:20px;">
-        <h3>Excluir minha conta</h3>
-        <p>Essa ação é permanente e excluirá suas notificações vinculadas.</p>
+        <h3 data-i18n="configuracoes.deleteAccount">Excluir minha conta</h3>
+        <p data-i18n="configuracoes.deleteWarning">Essa ação é permanente e excluirá suas notificações vinculadas.</p>
 
         <form id="form-excluir-conta" class="formulario">
             <label class="completo">
-                Confirme sua senha
+                <span data-i18n="configuracoes.confirmPassword">Confirme sua senha</span>
                 <input
                     id="excluir-senha"
                     type="password"
@@ -184,7 +184,7 @@
             <p id="excluir-status" class="completo" role="status"></p>
 
             <div class="salvar completo">
-                <button class="botao-excluir" type="submit">
+                <button class="botao-excluir" type="submit" data-i18n="configuracoes.deleteAccount">
                     Excluir minha conta
                 </button>
             </div>
