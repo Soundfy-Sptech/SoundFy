@@ -564,5 +564,35 @@
         "tagline": "Inteligencia musical",
         "motto": "Datos para mejores decisiones",
         "mainNavigation": "Navegación principal"
-    }
+    },
+    "admin": {
+    "title": "SoundFy — Gestión Administrativa",
+    "eyebrow": "PANEL ADMINISTRATIVO",
+    "heading": "Gestión Administrativa y Planificación de Mercado",
+    "description": "Registre y gestione proyecciones de eventos por región y género musical.",
+    "eventTitle": "Título del Evento",
+    "eventTitlePlaceholder": "Ej: Festival Sertanejo Interior",
+    "city": "Ciudad",
+    "cityPlaceholder": "Ej: Madrid",
+    "expectedDate": "Fecha Prevista",
+    "estimatedBudget": "Presupuesto Estimado ($)",
+    "targetGenre": "Género Objetivo",
+    "region": "Región",
+    "status": "Estado",
+    "statusAnalysis": "En Análisis",
+    "statusApproved": "Aprobado",
+    "statusCompleted": "Completado",
+    "statusCanceled": "Cancelado",
+    "saveButton": "Guardar",
+    "cancelButton": "Cancelar",
+    "editButton": "Editar",
+    "deleteButton": "Eliminar",
+    "actionsColumn": "Acciones",
+    "successSaved": "Planificación guardada con éxito.",
+    "successDeleted": "Planificación eliminada con éxito.",
+    "errorOperation": "Error al procesar la operación.",
+    "errorLoad": "No se pudieron cargar las planificaciones.",
+    "emptyList": "No hay planificaciones registradas hasta el momento.",
+    "confirmDelete": "¿Realmente desea eliminar esta planificación?"
+  }
 }

@@ -565,5 +565,35 @@
         "tagline": "Music intelligence",
         "motto": "Data for better decisions",
         "mainNavigation": "Main navigation"
-    }
+    },
+    "admin": {
+    "title": "SoundFy — Administrative Management",
+    "eyebrow": "ADMIN PANEL",
+    "heading": "Administrative Management & Market Planning",
+    "description": "Register and manage event projections by region and music genre.",
+    "eventTitle": "Event Title",
+    "eventTitlePlaceholder": "E.g. Country Music Festival",
+    "city": "City",
+    "cityPlaceholder": "E.g. São Paulo",
+    "expectedDate": "Expected Date",
+    "estimatedBudget": "Estimated Budget ($)",
+    "targetGenre": "Target Genre",
+    "region": "Region",
+    "status": "Status",
+    "statusAnalysis": "Under Review",
+    "statusApproved": "Approved",
+    "statusCompleted": "Completed",
+    "statusCanceled": "Canceled",
+    "saveButton": "Save",
+    "cancelButton": "Cancel",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "actionsColumn": "Actions",
+    "successSaved": "Plan saved successfully.",
+    "successDeleted": "Plan removed successfully.",
+    "errorOperation": "An error occurred while processing the operation.",
+    "errorLoad": "Could not load event plans.",
+    "emptyList": "No event plans registered yet.",
+    "confirmDelete": "Are you sure you want to remove this plan?"
+  }
 }
