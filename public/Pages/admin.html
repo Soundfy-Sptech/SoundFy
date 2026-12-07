@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="admin.title">SoundFy — Gestão Administrativa</title>
+    <link rel="stylesheet" href="../css/admin-crud.css">
+    <script>
+        (function verificarPermissaoAdmin() {
+            const tipo = (sessionStorage.TIPO_USUARIO || sessionStorage.tipo_usuario || "").toLowerCase();
+            const idTipo = String(sessionStorage.ID_TIPO_USUARIO || sessionStorage.idtipoUsuario || "");
+            const ehAdmin = tipo === "admin" || tipo === "administrador" || tipo === "administrator" || idTipo === "1";
+
+            if (!ehAdmin) {
+                window.location.href = "./index.html";
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside id="sidebar"></aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div>
+                    <span class="admin-eyebrow" data-i18n="admin.eyebrow">PAINEL ADMINISTRATIVO</span>
+                    <h1 data-i18n="admin.heading">Gestão Administrativa e Planejamento de Mercado</h1>
+                    <p data-i18n="admin.description">Cadastre e gerencie projeções de eventos por região e gênero musical.</p>
+                </div>
+                <span class="admin-date" data-i18n-date></span>
+            </header>
+
+            <section class="admin-panel-card">
+                <form id="formEvento" onsubmit="salvarEvento(event)">
+                    <input type="hidden" id="idEventoEdicao">
+
+                    <div class="admin-grid">
+                        <div class="admin-field">
+                            <label for="titulo" data-i18n="admin.eventTitle">Título do Evento</label>
+                            <input type="text" id="titulo" data-i18n-placeholder="admin.eventTitlePlaceholder" placeholder="Ex: Festival Sertanejo Interior" required>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="cidade" data-i18n="admin.city">Cidade</label>
+                            <input type="text" id="cidade" data-i18n-placeholder="admin.cityPlaceholder" placeholder="Ex: Ribeirão Preto" required>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="dataPrevista" data-i18n="admin.expectedDate">Data Prevista</label>
+                            <input type="date" id="dataPrevista" required>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="orcamento" data-i18n="admin.estimatedBudget">Orçamento Estimado (R$)</label>
+                            <input type="number" step="0.01" id="orcamento" required>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="idGenero" data-i18n="admin.targetGenre">Gênero Foco</label>
+                            <select id="idGenero">
+                                <option value="1">Sertanejo</option>
+                                <option value="2">Funk</option>
+                                <option value="3">Forró</option>
+                                <option value="4">Pop</option>
+                                <option value="5">Pagode</option>
+                                <option value="6">Rap</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="idRegiao" data-i18n="admin.region">Região</label>
+                            <select id="idRegiao">
+                                <option value="1" data-i18n="index.southeast">Sudeste</option>
+                                <option value="2" data-i18n="index.south">Sul</option>
+                                <option value="3" data-i18n="index.centralWest">Centro-Oeste</option>
+                                <option value="4" data-i18n="index.northeast">Nordeste</option>
+                                <option value="5" data-i18n="index.north">Norte</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="status" data-i18n="admin.status">Status</label>
+                            <select id="status">
+                                <option value="Em Análise" data-i18n="admin.statusAnalysis">Em Análise</option>
+                                <option value="Aprovado" data-i18n="admin.statusApproved">Aprovado</option>
+                                <option value="Concluído" data-i18n="admin.statusCompleted">Concluído</option>
+                                <option value="Cancelado" data-i18n="admin.statusCanceled">Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-form-footer">
+                        <span id="feedbackMensagem" class="admin-status-msg"></span>
+                        <div class="admin-buttons">
+                            <button type="button" class="btn-soundfy-secondary" onclick="limparFormulario()" data-i18n="admin.cancelButton">Cancelar</button>
+                            <button type="submit" class="btn-soundfy-primary" data-i18n="admin.saveButton">Salvar</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="admin-panel-card">
+                <div class="admin-table-container">
+                    <table class="admin-data-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="admin.eventTitle">Título do Evento</th>
+                                <th data-i18n="admin.city">Cidade</th>
+                                <th data-i18n="admin.targetGenre">Gênero Foco</th>
+                                <th data-i18n="admin.expectedDate">Data Prevista</th>
+                                <th data-i18n="admin.estimatedBudget">Orçamento</th>
+                                <th data-i18n="admin.status">Status</th>
+                                <th data-i18n="admin.actionsColumn">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaEventos"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/i18n.js"></script>
+    <script src="../js/translate.js"></script>
+    <script>
+        const idUsuario = sessionStorage.ID_USUARIO || 1;
+        let eventosCache = [];
+
+        function traduzirStatus(statusBanco) {
+            const mapaStatus = {
+                "Em Análise": t("admin.statusAnalysis", "Em Análise"),
+                "Aprovado": t("admin.statusApproved", "Aprovado"),
+                "Concluído": t("admin.statusCompleted", "Concluído"),
+                "Cancelado": t("admin.statusCanceled", "Cancelado")
+            };
+            return mapaStatus[statusBanco] || statusBanco;
+        }
+
+        function exibirFeedback(chaveTraducao, tipo) {
+            const elemento = document.getElementById("feedbackMensagem");
+            elemento.textContent = t(chaveTraducao);
+            elemento.className = "admin-status-msg " + tipo;
+
+            setTimeout(function () {
+                elemento.textContent = "";
+                elemento.className = "admin-status-msg";
+            }, 4000);
+        }
+
+        function renderizarTabela() {
+            const tbody = document.getElementById("tabelaEventos");
+            tbody.innerHTML = "";
+
+            if (!eventosCache.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="admin-empty-row">${t("admin.emptyList", "Nenhum planejamento cadastrado.")}</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const textoEditar = t("admin.editButton", "Editar");
+            const textoExcluir = t("admin.deleteButton", "Excluir");
+
+            eventosCache.forEach(function (item) {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${item.titulo}</td>
+                    <td>${item.cidade} (${item.regiao})</td>
+                    <td>${item.genero}</td>
+                    <td>${item.data_prevista}</td>
+                    <td>${Number(item.orcamento_estimado).toFixed(2)}</td>
+                    <td><span class="admin-badge">${traduzirStatus(item.status_evento)}</span></td>
+                    <td>
+                        <button type="button" class="btn-table-action edit">${textoEditar}</button>
+                        <button type="button" class="btn-table-action delete">${textoExcluir}</button>
+                    </td>
+                `;
+
+                tr.querySelector(".edit").addEventListener("click", function () {
+                    prepararEdicao(item);
+                });
+
+                tr.querySelector(".delete").addEventListener("click", function () {
+                    excluirEvento(item.idEvento);
+                });
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function carregarEventos() {
+            fetch(`/eventos/listar/${idUsuario}`)
+                .then(function (res) {
+                    if (!res.ok) throw new Error();
+                    return res.json();
+                })
+                .then(function (lista) {
+                    eventosCache = lista;
+                    renderizarTabela();
+                })
+                .catch(function () {
+                    exibirFeedback("admin.errorLoad", "error");
+                });
+        }
+
+        function obterHeadersAdmin() {
+            return {
+                "Content-Type": "application/json",
+                "x-tipo-usuario": sessionStorage.TIPO_USUARIO || sessionStorage.tipo_usuario || "",
+                "x-id-tipo-usuario": sessionStorage.ID_TIPO_USUARIO || sessionStorage.idtipoUsuario || ""
+            };
+        }
+
+        function salvarEvento(e) {
+            e.preventDefault();
+            const idEvento = document.getElementById("idEventoEdicao").value;
+
+            const payload = {
+                titulo: document.getElementById("titulo").value,
+                cidade: document.getElementById("cidade").value,
+                dataPrevista: document.getElementById("dataPrevista").value,
+                orcamento: document.getElementById("orcamento").value,
+                idGenero: document.getElementById("idGenero").value,
+                idRegiao: document.getElementById("idRegiao").value,
+                status: document.getElementById("status").value,
+                idUsuario: idUsuario,
+                tipoUsuario: sessionStorage.TIPO_USUARIO || sessionStorage.tipo_usuario || ""
+            };
+
+            const url = idEvento ? `/eventos/atualizar/${idEvento}` : "/eventos/cadastrar";
+            const method = idEvento ? "PUT" : "POST";
+
+            fetch(url, {
+                method: method,
+                headers: obterHeadersAdmin(),
+                body: JSON.stringify(payload)
+            }).then(function (res) {
+                if (res.ok) {
+                    limparFormulario();
+                    carregarEventos();
+                    exibirFeedback("admin.successSaved", "success");
+                } else {
+                    exibirFeedback("admin.errorOperation", "error");
+                }
+            }).catch(function () {
+                exibirFeedback("admin.errorOperation", "error");
+            });
+        }
+
+        function prepararEdicao(item) {
+            document.getElementById("idEventoEdicao").value = item.idEvento;
+            document.getElementById("titulo").value = item.titulo;
+            document.getElementById("cidade").value = item.cidade;
+            document.getElementById("dataPrevista").value = item.data_prevista;
+            document.getElementById("orcamento").value = item.orcamento_estimado;
+            document.getElementById("idGenero").value = item.idGenero;
+            document.getElementById("idRegiao").value = item.idRegiao;
+            document.getElementById("status").value = item.status_evento;
+        }
+
+        function excluirEvento(idEvento) {
+            if (!confirm(t("admin.confirmDelete", "Deseja realmente remover este planejamento?"))) {
+                return;
+            }
+
+            fetch(`/eventos/deletar/${idEvento}`, {
+                method: "DELETE",
+                headers: obterHeadersAdmin()
+            }).then(function (res) {
+                if (res.ok) {
+                    carregarEventos();
+                    exibirFeedback("admin.successDeleted", "success");
+                } else {
+                    exibirFeedback("admin.errorOperation", "error");
+                }
+            }).catch(function () {
+                exibirFeedback("admin.errorOperation", "error");
+            });
+        }
+
+        function limparFormulario() {
+            document.getElementById("formEvento").reset();
+            document.getElementById("idEventoEdicao").value = "";
+        }
+
+        onLanguageReady(function () {
+            document.title = t("admin.title", "SoundFy — Gestão Administrativa");
+            renderizarTabela();
+        });
+
+        carregarEventos();
+    </script>
+</body>
+</html>
