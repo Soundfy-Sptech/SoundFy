@@ -79,7 +79,8 @@ async function cadastrar(req, res) {
             email,
             senhaHash,
             telefone,
-            tipoResolvido.id
+            tipoResolvido.id,
+            req.body.aceitaEmail === true
         );
 
         const token = gerarToken(resultado.insertId);
@@ -256,6 +257,23 @@ async function atualizarMinhaConta(req, res) {
     }
 }
 
+// ATUALIZAR CONSENTIMENTO PARA E-MAILS
+async function atualizarAceiteEmail(req, res) {
+    try {
+        if (typeof req.body.aceitaEmail !== "boolean") {
+            return res.status(400).json({ mensagem: "Informe se aceita receber e-mails." });
+        }
+        await usuarioModel.atualizarAceiteEmail(req.usuarioId, req.body.aceitaEmail);
+        return res.status(200).json({
+            mensagem: "Preferência de e-mail atualizada.",
+            aceitaEmail: req.body.aceitaEmail
+        });
+    } catch (erro) {
+        console.error("Erro ao atualizar preferência de e-mail:", erro);
+        return res.status(500).json({ mensagem: "Não foi possível atualizar a preferência de e-mail." });
+    }
+}
+
 // ALTERAR SENHA
 async function alterarMinhaSenha(req, res) {
     try {
@@ -374,6 +392,7 @@ module.exports = {
     autenticar,
     buscarMinhaConta,
     atualizarMinhaConta,
+    atualizarAceiteEmail,
     alterarMinhaSenha,
     excluirMinhaConta
 };

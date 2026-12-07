@@ -32,6 +32,7 @@ CREATE TABLE Usuario (
     email VARCHAR(50) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     telefone VARCHAR(12),
+    aceitaEmail TINYINT(1) NOT NULL DEFAULT 0,
     fkTipoUsuario INT,
     FOREIGN KEY	(fkTipoUsuario) REFERENCES tipoUsuario(idTipoUsuario)
 );
@@ -150,6 +151,13 @@ CREATE TABLE Notificacao (
     CONSTRAINT fk_notificacao_consumo_genero
         FOREIGN KEY (idConsumoMusical)
         REFERENCES ConsumoGenero(idConsumoMusical)
+);
+
+CREATE TABLE logsJava (
+    idLog INT PRIMARY KEY AUTO_INCREMENT,
+    mensagem VARCHAR(200) NOT NULL,
+    data_log DATETIME NOT NULL,
+    info VARCHAR(30) NOT NULL
 );
 
 -- =====================================================================
