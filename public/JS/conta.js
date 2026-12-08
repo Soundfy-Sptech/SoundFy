@@ -16,6 +16,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const statusConta = document.getElementById("conta-status");
     const statusSenha = document.getElementById("senha-status");
     const statusExcluir = document.getElementById("excluir-status");
+    const aceitaEmail = document.getElementById("aceita-email-notificacoes");
+    const statusEmail = document.getElementById("email-notificacoes-status");
 
     const token = sessionStorage.getItem("TOKEN_USUARIO");
     const mensagensStatus = new Map();
@@ -183,6 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
             nome.value = conta.nome || "";
             email.value = conta.email || "";
             telefone.value = conta.telefone || "";
+            if (aceitaEmail) aceitaEmail.checked = Number(conta.aceitaEmail) === 1 || conta.aceitaEmail === true;
 
             tipo.dataset.tipoOriginal =
                 conta.tipo_usuario || conta.tipoUsuario || "";
@@ -211,6 +214,27 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (erro) {
             mostrarErro(statusConta, erro, "carregar");
         }
+    }
+
+    if (aceitaEmail) {
+        aceitaEmail.addEventListener("change", async function () {
+            const novoValor = aceitaEmail.checked;
+            aceitaEmail.disabled = true;
+            try {
+                await requisicao(
+                    "/usuarios/minha-conta/notificacoes-email",
+                    "PATCH",
+                    { aceitaEmail: novoValor },
+                    "atualizar"
+                );
+                if (statusEmail) statusEmail.textContent = "Preferência de e-mail atualizada.";
+            } catch (erro) {
+                aceitaEmail.checked = !novoValor;
+                if (statusEmail) statusEmail.textContent = "Não foi possível atualizar a preferência.";
+            } finally {
+                aceitaEmail.disabled = false;
+            }
+        });
     }
 
     formulario.addEventListener("submit", async function (evento) {

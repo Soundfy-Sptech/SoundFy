@@ -108,6 +108,13 @@
             placeholder="Mínimo 8 caracteres">
         </div>
 
+        <div class="campo campo-notificacao">
+          <input id="aceitaEmail" type="checkbox">
+          <label for="aceitaEmail" data-i18n="cadastro.emailOptIn">
+            Quero receber por e-mail resumos de tendências musicais do SoundFy. Posso desativar quando quiser em Configurações.
+          </label>
+        </div>
+
         <button class="botao-enviar" onclick="Criar()" data-i18n="cadastro.createAccount">
           Criar conta
         </button>
@@ -176,7 +183,8 @@
           },
           body: JSON.stringify({
             emailServer: emailVar,
-            senhaServer: senhaVar
+            senhaServer: senhaVar,
+            aceitaEmail: document.getElementById('aceitaEmail').checked
           })
         });
 
@@ -239,7 +247,8 @@
             emailServer: emailVar,
             telefoneServer: telefoneVar,
             tipoUsuarioServer: tipoUsuarioVar,
-            senhaServer: senhaVar
+            senhaServer: senhaVar,
+            aceitaEmail: document.getElementById('aceitaEmail').checked
           })
         });
 

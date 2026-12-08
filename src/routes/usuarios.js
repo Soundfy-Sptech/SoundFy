@@ -23,6 +23,12 @@ router.put(
 );
 
 router.patch(
+    "/minha-conta/notificacoes-email",
+    autenticarToken,
+    usuarioController.atualizarAceiteEmail
+);
+
+router.patch(
     "/minha-conta/senha",
     autenticarToken,
     usuarioController.alterarMinhaSenha

@@ -18,7 +18,8 @@
         "passwordPlaceholder": "Mínimo 6 caracteres",
         "successMessage": "Tudo certo! Redirecionando…",
         "noAccount": "Ainda não tem conta?",
-        "hasAccount": "Já tem conta?"
+        "hasAccount": "Já tem conta?",
+        "emailOptIn": "Quero receber por e-mail resumos de tendências musicais do SoundFy. Posso desativar quando quiser em Configurações."
     },
     "configuracoes": {
         "title": "SoundFy Intelligence — Configurações",
@@ -102,7 +103,9 @@
         "apiUpdateError": "Erro ao atualizar dados da conta.",
         "apiChangePasswordError": "Erro ao alterar senha.",
         "apiDeleteError": "Não foi possível excluir a conta.",
-        "settingsLabel": "PREFERÊNCIAS"
+        "settingsLabel": "PREFERÊNCIAS",
+        "emailTrendsTitle": "Resumo de tendências por e-mail",
+        "emailTrendsDescription": "Receba novidades identificadas nas importações musicais. Você pode mudar esta opção quando quiser."
     },
     "home": {
         "title": "SoundFy",
@@ -566,33 +569,33 @@
         "mainNavigation": "Navegação principal"
     },
     "admin": {
-    "title": "SoundFy — Gestão Administrativa",
-    "eyebrow": "PAINEL ADMINISTRATIVO",
-    "heading": "Gestão Administrativa e Planejamento de Mercado",
-    "description": "Cadastre e gerencie projeções de eventos por região e gênero musical.",
-    "eventTitle": "Título do Evento",
-    "eventTitlePlaceholder": "Ex: Festival Sertanejo Interior",
-    "city": "Cidade",
-    "cityPlaceholder": "Ex: Ribeirão Preto",
-    "expectedDate": "Data Prevista",
-    "estimatedBudget": "Orçamento Estimado (R$)",
-    "targetGenre": "Gênero Foco",
-    "region": "Região",
-    "status": "Status",
-    "statusAnalysis": "Em Análise",
-    "statusApproved": "Aprovado",
-    "statusCompleted": "Concluído",
-    "statusCanceled": "Cancelado",
-    "saveButton": "Salvar",
-    "cancelButton": "Cancelar",
-    "editButton": "Editar",
-    "deleteButton": "Excluir",
-    "actionsColumn": "Ações",
-    "successSaved": "Planejamento salvo com sucesso.",
-    "successDeleted": "Planejamento removido com sucesso.",
-    "errorOperation": "Erro ao processar a operação.",
-    "errorLoad": "Não foi possível carregar os planejamentos.",
-    "emptyList": "Nenhum planejamento cadastrado até o momento.",
-    "confirmDelete": "Deseja realmente remover este planejamento?"
-  }
+        "title": "SoundFy — Gestão Administrativa",
+        "eyebrow": "PAINEL ADMINISTRATIVO",
+        "heading": "Gestão Administrativa e Planejamento de Mercado",
+        "description": "Cadastre e gerencie projeções de eventos por região e gênero musical.",
+        "eventTitle": "Título do Evento",
+        "eventTitlePlaceholder": "Ex: Festival Sertanejo Interior",
+        "city": "Cidade",
+        "cityPlaceholder": "Ex: Ribeirão Preto",
+        "expectedDate": "Data Prevista",
+        "estimatedBudget": "Orçamento Estimado (R$)",
+        "targetGenre": "Gênero Foco",
+        "region": "Região",
+        "status": "Status",
+        "statusAnalysis": "Em Análise",
+        "statusApproved": "Aprovado",
+        "statusCompleted": "Concluído",
+        "statusCanceled": "Cancelado",
+        "saveButton": "Salvar",
+        "cancelButton": "Cancelar",
+        "editButton": "Editar",
+        "deleteButton": "Excluir",
+        "actionsColumn": "Ações",
+        "successSaved": "Planejamento salvo com sucesso.",
+        "successDeleted": "Planejamento removido com sucesso.",
+        "errorOperation": "Erro ao processar a operação.",
+        "errorLoad": "Não foi possível carregar os planejamentos.",
+        "emptyList": "Nenhum planejamento cadastrado até o momento.",
+        "confirmDelete": "Deseja realmente remover este planejamento?"
+    }
 }

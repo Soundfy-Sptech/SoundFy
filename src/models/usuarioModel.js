@@ -1,10 +1,10 @@
 const database = require("../database/config");
 
-function cadastrar(nome, email, senha, telefone, fkTipoUsuario) {
+function cadastrar(nome, email, senha, telefone, fkTipoUsuario, aceitaEmail = false) {
     const instrucaoSql = `
         INSERT INTO Usuario
-        (nome, email, senha, telefone, fkTipoUsuario)
-        VALUES (?, ?, ?, ?, ?)
+        (nome, email, senha, telefone, fkTipoUsuario, aceitaEmail)
+        VALUES (?, ?, ?, ?, ?, ?)
     `;
 
     return database.executar(instrucaoSql, [
@@ -12,7 +12,8 @@ function cadastrar(nome, email, senha, telefone, fkTipoUsuario) {
         email,
         senha,
         telefone || null,
-        fkTipoUsuario
+        fkTipoUsuario,
+        aceitaEmail ? 1 : 0
     ]);
 }
 
@@ -25,6 +26,7 @@ function autenticar(email) {
             u.senha, 
             u.telefone, 
             u.fkTipoUsuario,
+            u.aceitaEmail,
             t.tipoUsuario
         FROM Usuario u
         LEFT JOIN tipoUsuario t ON u.fkTipoUsuario = t.idTipoUsuario
@@ -42,6 +44,7 @@ function buscarPorId(idUsuario) {
             u.email, 
             u.telefone, 
             u.fkTipoUsuario,
+            u.aceitaEmail,
             t.tipoUsuario
         FROM Usuario u
         LEFT JOIN tipoUsuario t ON u.fkTipoUsuario = t.idTipoUsuario
@@ -64,6 +67,13 @@ function atualizarDados(idUsuario, nome, email, telefone) {
         telefone || null,
         idUsuario
     ]);
+}
+
+function atualizarAceiteEmail(idUsuario, aceitaEmail) {
+    return database.executar(
+        "UPDATE Usuario SET aceitaEmail = ? WHERE idUsuario = ?",
+        [aceitaEmail ? 1 : 0, idUsuario]
+    );
 }
 
 function atualizarSenha(idUsuario, senha) {
@@ -112,6 +122,7 @@ module.exports = {
     buscarPorId,
     atualizarDados,
     atualizarSenha,
+    atualizarAceiteEmail,
     excluirConta,
     buscarCredenciaisPorId
 };
