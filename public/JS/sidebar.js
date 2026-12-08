@@ -54,6 +54,12 @@
         });
     }
 
+    function usuarioEhAdmin() {
+    const tipo = (sessionStorage.TIPO_USUARIO || sessionStorage.tipo_usuario || "").toLowerCase();
+    const idTipo = String(sessionStorage.ID_TIPO_USUARIO || sessionStorage.idtipoUsuario || "");
+    return tipo === "admin" || tipo === "administrador" || tipo === "administrator" || idTipo === "1";
+    }
+
     // ---------- Itens por perfil ----------
     var ICONES = {
         dashboard: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>',
