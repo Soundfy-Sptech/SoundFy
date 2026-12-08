@@ -108,13 +108,6 @@
             placeholder="Mínimo 8 caracteres">
         </div>
 
-        <div class="campo campo-notificacao">
-          <input id="aceitaEmail" type="checkbox">
-          <label for="aceitaEmail" data-i18n="cadastro.emailOptIn">
-            Quero receber por e-mail resumos de tendências musicais do SoundFy. Posso desativar quando quiser em Configurações.
-          </label>
-        </div>
-
         <button class="botao-enviar" onclick="Criar()" data-i18n="cadastro.createAccount">
           Criar conta
         </button>
@@ -183,8 +176,7 @@
           },
           body: JSON.stringify({
             emailServer: emailVar,
-            senhaServer: senhaVar,
-            aceitaEmail: document.getElementById('aceitaEmail').checked
+            senhaServer: senhaVar
           })
         });
 
@@ -198,13 +190,14 @@
         sessionStorage.setItem("NOME_USUARIO", json.nome);
         sessionStorage.setItem("ID_USUARIO", json.id);
         sessionStorage.setItem("TIPO_USUARIO", json.tipoUsuario);
+        sessionStorage.setItem("ID_TIPO_USUARIO", json.fkTipoUsuario);
         sessionStorage.setItem("TOKEN_USUARIO", json.token);
 
         status.textContent = "Login realizado com sucesso! Redirecionando...";
         status.className = "status mostrar";
 
         setTimeout(() => {
-          window.location.href = "index.html";
+          window.location.href = Number(json.fkTipoUsuario) === 3 ? "admin.html" : "index.html";
         }, 1000);
 
       } catch (erro) {
@@ -247,8 +240,7 @@
             emailServer: emailVar,
             telefoneServer: telefoneVar,
             tipoUsuarioServer: tipoUsuarioVar,
-            senhaServer: senhaVar,
-            aceitaEmail: document.getElementById('aceitaEmail').checked
+            senhaServer: senhaVar
           })
         });
 
@@ -262,13 +254,14 @@
         sessionStorage.setItem("EMAIL_USUARIO", json.email);
         sessionStorage.setItem("ID_USUARIO", json.id);
         sessionStorage.setItem("TIPO_USUARIO", json.tipoUsuario);
+        sessionStorage.setItem("ID_TIPO_USUARIO", json.fkTipoUsuario);
         sessionStorage.setItem("TOKEN_USUARIO", json.token);
 
         status.textContent = "Cadastro realizado com sucesso! Redirecionando...";
         status.className = "status mostrar";
 
         setTimeout(() => {
-          window.location.href = "index.html";
+          window.location.href = Number(json.fkTipoUsuario) === 3 ? "admin.html" : "index.html";
         }, 1000);
 
       } catch (erro) {
