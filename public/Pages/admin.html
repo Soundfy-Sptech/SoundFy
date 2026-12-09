@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title data-i18n="admin.title">
+    <title data-i18n="management.planTitle">
         SoundFy — Gestão Administrativa
     </title>
 
@@ -19,28 +19,8 @@
     <link rel="stylesheet" href="../Style/admin.css">
 
     <script>
-        (function verificarPermissaoAdmin() {
-            const tipo = (
-                sessionStorage.TIPO_USUARIO ||
-                sessionStorage.tipo_usuario ||
-                ""
-            ).toLowerCase();
-
-            const idTipo = String(
-                sessionStorage.ID_TIPO_USUARIO ||
-                sessionStorage.idtipoUsuario ||
-                ""
-            );
-
-            const ehAdmin =
-                tipo === "admin" ||
-                tipo === "administrador" ||
-                tipo === "administrator" ||
-                idTipo === "3";
-
-            if (!ehAdmin || !sessionStorage.TOKEN_USUARIO) {
-                window.location.href = "./index.html";
-            }
+        (function verificarSessao() {
+            if (!sessionStorage.TOKEN_USUARIO) window.location.replace("cadastro.html");
         })();
     </script>
 </head>
@@ -56,14 +36,14 @@
         <header class="admin-navegacao">
 
             <button id="menu" class="menu-mobile"
-                aria-label="Abrir menu">
+                aria-label="Abrir menu" data-i18n-aria-label="management.openMenu">
                 ☰
             </button>
 
             <div class="trilha">
                 <span>SoundFy Studio</span>
                 <b>/</b>
-                <strong>Planejamento de eventos</strong>
+                <strong data-i18n="management.plan">Planejamento de eventos</strong>
             </div>
 
             <div class="logo-mobile">
@@ -71,7 +51,7 @@
             </div>
 
             <button type="button" class="admin-sair"
-                onclick="limparSessao()">
+                onclick="limparSessao()" data-i18n="management.logout">
                 Sair
             </button>
 
@@ -81,11 +61,11 @@
 
             <div>
                 <span class="admin-eyebrow"
-                    data-i18n="admin.eyebrow">
+                    data-i18n="management.planEyebrow">
                     PAINEL ADMINISTRATIVO
                 </span>
 
-                <h1 data-i18n="admin.heading">
+                <h1 data-i18n="management.planHeading">
                     Gestão Administrativa e Planejamento de Mercado
                 </h1>
 
@@ -101,11 +81,9 @@
 
         <section class="admin-panel-card">
 
-            <h2>Planejar evento</h2>
+            <h2 data-i18n="management.planEvent">Planejar evento</h2>
 
-            <p class="section-note">
-                Preencha os dados para organizar seu próximo evento.
-            </p>
+            <p class="section-note" data-i18n="management.planNote">Preencha os dados para organizar seu próximo evento.</p>
 
             <form id="formEvento" onsubmit="salvarEvento(event)">
 
@@ -182,7 +160,7 @@
                         </label>
 
                         <select id="idGenero" required>
-                            <option value="">Selecione</option>
+                            <option value="" data-i18n="management.select">Selecione</option>
                         </select>
 
                     </div>
@@ -195,7 +173,7 @@
                         </label>
 
                         <select id="idRegiao" required>
-                            <option value="">Selecione</option>
+                            <option value="" data-i18n="management.select">Selecione</option>
                         </select>
 
                     </div>
@@ -266,11 +244,9 @@
 
         <section class="admin-panel-card">
 
-            <h2>Eventos planejados</h2>
+            <h2 data-i18n="management.planned">Eventos planejados</h2>
 
-            <p class="section-note">
-                Acompanhe e atualize seus planejamentos.
-            </p>
+            <p class="section-note" data-i18n="management.plannedNote">Acompanhe e atualize seus planejamentos.</p>
 
             <div class="admin-table-container">
 
@@ -429,7 +405,7 @@
 
                     <td>
                         ${Number(item.orcamento_estimado)
-                            .toLocaleString("pt-BR", {
+                            .toLocaleString(currentLocale(), {
                                 style: "currency",
                                 currency: "BRL"
                             })}

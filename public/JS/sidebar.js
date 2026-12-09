@@ -33,7 +33,7 @@
         navigation: {
             overview: "VISÃO GERAL", dashboard: "Dashboard", analysisItem: "Análise",
             reports: "Relatórios", settings: "Configurações",
-            adminPlanning: "Planejamento de eventos",
+            adminPlanning: "Planejamento de eventos", adminUsers: "Administração de usuários",
             musicalProducerProfile: "Análise de artistas", eventProduction: "Inteligência regional"
         },
         sidebar: { tagline: "Inteligência musical", motto: "Dados para decisões melhores", mainNavigation: "Navegação principal", panelTitle: "SoundFy Insights", panelDescription: "3 áreas para explorar" },
@@ -100,12 +100,9 @@
     }
 
     itens.push({ href: "relatorios.html", chave: "reports", icone: "relatorios" });
+    itens.push({ href: "admin.html", chave: "adminPlanning", icone: "planejamento" });
     if (perfil === "administrator") {
-        itens.push({
-            href: "admin.html",
-            chave: "adminPlanning",
-            icone: "planejamento"
-        });
+        itens.push({ href: "admin-usuarios.html", chave: "adminUsers", icone: "configuracoes" });
     }
 
     var paginaAtual = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -148,17 +145,20 @@
         '<a href="configuracoes.html"' + (ativoConfig ? ' class="ativo" aria-current="page"' : "") + ">" +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES.configuracoes + "</svg>" +
         '<span data-i18n="navigation.settings">' + escapar(txt("navigation", "settings")) + "</span></a>" +
+        '<div class="sidebar-resumo" role="button" tabindex="0" aria-haspopup="dialog">' +
+        '<span class="sidebar-resumo-icone" aria-hidden="true">♬</span>' +
+        '<div><strong data-i18n="management.announcements">Comunicados</strong><small data-comunicados-contagem>Carregando...</small></div>' +
+        '<span class="sidebar-resumo-ponto" hidden aria-hidden="true"></span>' +
+        "</div>" +
+        "</div>" +
         '<div class="perfil">' +
         "<b data-user-initials>" + escapar(iniciais || "U") + "</b>" +
         "<div>" +
         "<strong data-user-name>" + escapar(nomeUsuario) + "</strong>" +
         '<small data-i18n="profile.' + chavePerfil + '">' + escapar(txt("profile", chavePerfil)) + "</small>" +
         "</div>" +
-        "</div>" +
-        "</div>" +
-        '<div class="sidebar-resumo">' +
-        '<span class="sidebar-resumo-icone" aria-hidden="true">♫</span>' +
-        '<div><strong data-i18n="sidebar.panelTitle">' + escapar(txt("sidebar", "panelTitle")) + '</strong><small data-i18n="sidebar.panelDescription">' + escapar(txt("sidebar", "panelDescription")) + '</small></div>' +
-        '<span class="sidebar-resumo-ponto" aria-hidden="true"></span>' +
         "</div>";
+    var scriptInsights = document.createElement("script");
+    scriptInsights.src = "/JS/insights.js";
+    document.head.appendChild(scriptInsights);
 })();
