@@ -1,38 +1,17 @@
-var express = require("express");
-var router = express.Router();
-var eventoController = require("../controllers/eventoController");
-
-function validarAdmin(req, res, next) {
-    const tipo = String(req.headers["x-tipo-usuario"] || req.body.tipoUsuario || "").toLowerCase();
-    const idTipo = String(req.headers["x-id-tipo-usuario"] || req.body.idTipoUsuario || "");
-
-    const permitido = tipo === "admin" || tipo === "administrador" || tipo === "administrator" || idTipo === "1";
-
-    if (!permitido) {
-        return res.status(403).json({ erro: "Acesso restrito a administradores." });
-    }
-
-    next();
-}
-
-router.get("/listar/:idUsuario", function (req, res) {
-    validarAdmin();
-    eventoController.listar(req, res);
+const router = require("express").Router();
+const controller = require("../controllers/eventoController");
+const { autenticarToken } = require("../middleware/autenticacao");
+const usuarios = require("../models/usuarioModel");
+router.use(autenticarToken, async (req,res,next) => {
+    try {
+        const rows = await usuarios.buscarPorId(req.usuarioId);
+        if (Number(rows[0]?.fkTipoUsuario) !== 3) return res.status(403).json({mensagem:"Acesso restrito a administradores."});
+        next();
+    } catch (e) { console.error(e); res.status(500).json({mensagem:"Falha ao verificar permissões."}); }
 });
-
-router.post("/cadastrar", function (req, res) {
-    validarAdmin();
-    eventoController.cadastrar(req, res);
-});
-
-router.put("/atualizar/:idEvento", function (req, res) {
-    validarAdmin();
-    eventoController.atualizar(req, res);
-});
-
-router.delete("/deletar/:idEvento", function (req, res) {
-    validarAdmin();
-    eventoController.deletar(req, res);
-});
-
+router.get("/opcoes", controller.opcoes);
+router.get("/listar/:idUsuario", controller.listar);
+router.post("/cadastrar", controller.cadastrar);
+router.put("/atualizar/:idEvento", controller.atualizar);
+router.delete("/deletar/:idEvento", controller.deletar);
 module.exports = router;
