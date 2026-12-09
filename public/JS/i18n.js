@@ -1,13 +1,22 @@
+
 let translations = {};
 
 let currentLanguage = localStorage.getItem("soundfy-language") || "pt";
 
+const idiomasPermitidos = ["pt", "en", "es"];
+
+const localesPorIdioma = {
+    pt: "pt-BR",
+    en: "en-US",
+    es: "es-ES"
+};
+
 let languageReady = false;
 const languageReadyCallbacks = [];
 
-async function loadLanguage(language) {
-    const idiomasPermitidos = ["pt", "en", "es"];
+window.i18nLoaded = false;
 
+async function loadLanguage(language) {
     if (!idiomasPermitidos.includes(language)) {
         language = "pt";
     }
@@ -20,11 +29,10 @@ async function loadLanguage(language) {
 
     translations = await response.json();
     currentLanguage = language;
+    window.i18nLoaded = true;
 
     localStorage.setItem("soundfy-language", language);
 
-    // Guarda só o trecho usado pela barra lateral (JS/sidebar.js), que é montada
-    // de forma síncrona e precisa dos textos antes de este arquivo terminar de carregar.
     try {
         localStorage.setItem("soundfy-sidebar-i18n", JSON.stringify({
             language: language,
@@ -33,29 +41,66 @@ async function loadLanguage(language) {
             profile: translations.profile
         }));
     } catch (erro) {
-        // Armazenamento indisponível: a barra usa os textos padrão.
+        // A barra lateral utiliza os textos padrão.
     }
 }
 
-// Busca a tradução pela chave (ex.: "index.kpiStreams").
-// Se a chave não existir, devolve o texto de reserva (quando informado) ou a própria chave.
-function t(key, fallback) {
-    let keys = key.split(".");
+function buscarTraducao(key) {
     let value = translations;
 
-    keys.forEach(function (item) {
+    key.split(".").forEach(function (item) {
         value = value?.[item];
     });
 
-    if (typeof value === "string") {
-        return value;
-    }
-
-    return fallback !== undefined ? fallback : key;
+    return value;
 }
 
-// Registra uma função para rodar sempre que o idioma terminar de carregar
-// (na abertura da página e a cada troca de idioma).
+function currentLocale() {
+    return localesPorIdioma[currentLanguage] || "pt-BR";
+}
+
+function formatNumber(valor, opcoes) {
+    return Number(valor).toLocaleString(currentLocale(), Object.assign({
+        maximumFractionDigits: 2,
+        useGrouping: "always"
+    }, opcoes || {}));
+}
+
+function aplicarParametros(texto, params) {
+    return texto.replace(/\{(\w+)\}/g, function (trecho, nome) {
+        if (!(nome in params)) {
+            return trecho;
+        }
+
+        const valor = params[nome];
+
+        return typeof valor === "number"
+            ? formatNumber(valor)
+            : String(valor);
+    });
+}
+
+function tExists(key) {
+    return typeof buscarTraducao(key) === "string";
+}
+
+function t(key, fallbackOuParams) {
+    const value = buscarTraducao(key);
+
+    if (typeof value !== "string") {
+        return fallbackOuParams !== undefined &&
+            typeof fallbackOuParams !== "object"
+            ? fallbackOuParams
+            : key;
+    }
+
+    if (fallbackOuParams && typeof fallbackOuParams === "object") {
+        return aplicarParametros(value, fallbackOuParams);
+    }
+
+    return value;
+}
+
 function onLanguageReady(callback) {
     if (typeof callback !== "function") {
         return;
@@ -81,7 +126,10 @@ function notifyLanguageReady() {
 }
 
 window.t = t;
+window.tExists = tExists;
 window.loadLanguage = loadLanguage;
 window.currentLanguage = () => currentLanguage;
+window.currentLocale = currentLocale;
+window.formatNumber = formatNumber;
 window.onLanguageReady = onLanguageReady;
 window.notifyLanguageReady = notifyLanguageReady;

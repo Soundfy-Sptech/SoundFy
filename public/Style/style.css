@@ -1324,6 +1324,82 @@ button.avatar-topo:focus-visible {
     color: var(--roxo);
 }
 
+/* ============================================================
+   Barra lateral: abas por perfil (sem piscar)
+   Por padrão, tudo que é específico de perfil fica oculto. O script
+   JS/sidebar-perfil.js (no <head>) grava o perfil em
+   <html data-perfil="artista|produtor"> antes da primeira pintura.
+   Sem perfil válido, nenhuma opção específica é exibida.
+   ============================================================ */
+[data-role-section] {
+    display: none !important;
+}
+
+html[data-perfil="artista"] [data-role-section="artist"],
+html[data-perfil="produtor"] [data-role-section="producer"] {
+    display: block !important;
+}
+
+/* ============================================================
+   Barra lateral: estrutura estável (mesmas alturas em todas as páginas)
+   ============================================================ */
+.barra-lateral .logo {
+    height: 31px;
+    flex-shrink: 0;
+}
+
+.barra-lateral .espaco-trabalho {
+    min-height: 56px;
+    flex-shrink: 0;
+}
+
+.barra-lateral .espaco-trabalho div strong,
+.barra-lateral .perfil strong {
+    line-height: 16px;
+}
+
+.barra-lateral .espaco-trabalho div small,
+.barra-lateral .perfil small {
+    line-height: 14px;
+    min-height: 14px;
+}
+
+.barra-lateral nav {
+    flex-shrink: 0;
+}
+
+.barra-lateral nav label {
+    display: block;
+    line-height: 14px;
+}
+
+.barra-lateral nav a {
+    min-height: 38px;
+    line-height: 20px;
+    box-sizing: border-box;
+}
+
+.barra-lateral .rodape-lateral {
+    flex-shrink: 0;
+}
+
+.barra-lateral .rodape-lateral > a {
+    align-items: center;
+    min-height: 38px;
+    line-height: 20px;
+    box-sizing: border-box;
+}
+
+.barra-lateral .perfil {
+    min-height: 55px;
+    box-sizing: border-box;
+}
+
+.barra-lateral .perfil > div {
+    min-width: 0;
+    min-height: 32px;
+}
+
 .idioma-select {
     width: 180px;
     min-width: 150px;
