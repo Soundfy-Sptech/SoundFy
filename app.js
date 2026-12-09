@@ -14,6 +14,7 @@ var HOST_APP = process.env.APP_HOST;
 
 var app = express();
 
+var eventosRouter = require("./src/routes/eventos");
 var indexRouter = require("./src/routes/index");
 var usuarioRouter = require("./src/routes/usuarios");
  var dashboardRouter = require("./src/routes/dashboard");
@@ -31,6 +32,7 @@ app.use(cors());
 
 app.use("/", indexRouter);
 app.use("/usuarios", usuarioRouter);
+app.use("/eventos", eventosRouter);
  app.use("/regioes", regioesRouter);
  app.use("/produtor", produtorRouter);
  app.use("/artistas", artistasRouter);

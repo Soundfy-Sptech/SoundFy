@@ -1,4 +1,3 @@
-
 const usuarioModel = require("../models/usuarioModel");
 const { gerarToken } = require("../middleware/autenticacao");
 
@@ -6,16 +5,17 @@ function validarEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-// Substitua a função normalizarTipoUsuario atual por esta:
 function resolverTipoUsuario(tipo) {
     const valor = String(tipo || "").trim().toLocaleLowerCase("pt-BR");
 
     if (["1", "artista", "produtor musical", "produtor_musical"].includes(valor)) {
         return { id: 1, nome: "Produtor Musical" };
     }
+
     if (["2", "produtor", "produtor de eventos", "produtor eventos", "produtor_de_eventos"].includes(valor)) {
         return { id: 2, nome: "Produtor Eventos" };
     }
+
     if (["3", "administrador", "admin"].includes(valor)) {
         return { id: 3, nome: "Administrador" };
     }
@@ -28,17 +28,15 @@ function verificarSenha(senhaInformada, senhaArmazenada) {
 }
 
 // CADASTRO
-// DENTRO DE cadastrar(req, res):
 async function cadastrar(req, res) {
     try {
         const nome = req.body.nomeServer?.trim();
         const email = req.body.emailServer?.trim().toLowerCase();
         const senha = req.body.senhaServer;
-        // Remove caracteres não numéricos se quiser evitar estourar VARCHAR(12)
         const telefone = req.body.telefoneServer?.trim() || null;
         const tipoResolvido = resolverTipoUsuario(req.body.tipoUsuarioServer);
 
-        if (!nome || !email || !senha || !tipoResolvido) {
+        if (!nome || !email || !senha || !tipoResolvido || tipoResolvido.id === 3) {
             return res.status(400).json({
                 mensagem: "Preencha todos os campos obrigatórios."
             });
@@ -67,8 +65,7 @@ async function cadastrar(req, res) {
             email,
             senha,
             telefone,
-            tipoResolvido.id,
-            req.body.aceitaEmail === true
+            tipoResolvido.id
         );
 
         const token = gerarToken(resultado.insertId);
@@ -232,23 +229,6 @@ async function atualizarMinhaConta(req, res) {
     }
 }
 
-// ATUALIZAR CONSENTIMENTO PARA E-MAILS
-async function atualizarAceiteEmail(req, res) {
-    try {
-        if (typeof req.body.aceitaEmail !== "boolean") {
-            return res.status(400).json({ mensagem: "Informe se aceita receber e-mails." });
-        }
-        await usuarioModel.atualizarAceiteEmail(req.usuarioId, req.body.aceitaEmail);
-        return res.status(200).json({
-            mensagem: "Preferência de e-mail atualizada.",
-            aceitaEmail: req.body.aceitaEmail
-        });
-    } catch (erro) {
-        console.error("Erro ao atualizar preferência de e-mail:", erro);
-        return res.status(500).json({ mensagem: "Não foi possível atualizar a preferência de e-mail." });
-    }
-}
-
 // ALTERAR SENHA
 async function alterarMinhaSenha(req, res) {
     try {
@@ -357,12 +337,41 @@ async function excluirMinhaConta(req, res) {
     }
 }
 
+// ATUALIZAR PREFERÊNCIA DE E-MAIL
+async function atualizarAceiteEmail(req, res) {
+    try {
+        const aceitaEmail = req.body.aceitaEmail;
+
+        if (typeof aceitaEmail !== "boolean") {
+            return res.status(400).json({
+                mensagem: "Preferência de e-mail inválida."
+            });
+        }
+
+        await usuarioModel.atualizarAceiteEmail(
+            req.usuarioId,
+            aceitaEmail
+        );
+
+        return res.status(200).json({
+            mensagem: "Preferência de e-mail atualizada."
+        });
+
+    } catch (erro) {
+        console.error("Erro ao atualizar preferência de e-mail:", erro);
+
+        return res.status(500).json({
+            mensagem: "Não foi possível atualizar a preferência."
+        });
+    }
+}
+
 module.exports = {
+    atualizarAceiteEmail,
     cadastrar,
     autenticar,
     buscarMinhaConta,
     atualizarMinhaConta,
-    atualizarAceiteEmail,
     alterarMinhaSenha,
     excluirMinhaConta
 };

@@ -21,7 +21,9 @@
         return "";
     }
 
-    var perfil = normalizarTipo(sessionStorage.getItem("TIPO_USUARIO"));
+    var perfil = usuarioEhAdmin()
+        ? "administrator"
+        : normalizarTipo(sessionStorage.getItem("TIPO_USUARIO"));
 
     // ---------- Textos ----------
     // Fonte única dos textos: public/locales/*.json. O i18n.js guarda o trecho usado
@@ -31,6 +33,7 @@
         navigation: {
             overview: "VISÃO GERAL", dashboard: "Dashboard", analysisItem: "Análise",
             reports: "Relatórios", settings: "Configurações",
+            adminPlanning: "Planejamento de eventos",
             musicalProducerProfile: "Análise de artistas", eventProduction: "Inteligência regional"
         },
         sidebar: { tagline: "Inteligência musical", motto: "Dados para decisões melhores", mainNavigation: "Navegação principal", panelTitle: "SoundFy Insights", panelDescription: "3 áreas para explorar" },
@@ -55,9 +58,23 @@
     }
 
     function usuarioEhAdmin() {
-    const tipo = (sessionStorage.TIPO_USUARIO || sessionStorage.tipo_usuario || "").toLowerCase();
-    const idTipo = String(sessionStorage.ID_TIPO_USUARIO || sessionStorage.idtipoUsuario || "");
-    return tipo === "admin" || tipo === "administrador" || tipo === "administrator" || idTipo === "1";
+        var tipo = String(
+            sessionStorage.getItem("TIPO_USUARIO") ||
+            sessionStorage.getItem("tipo_usuario") ||
+            ""
+        ).toLowerCase();
+
+        var idTipo = String(
+            sessionStorage.getItem("ID_TIPO_USUARIO") ||
+            sessionStorage.getItem("idtipoUsuario") ||
+            ""
+        );
+
+        return tipo === "admin" ||
+            tipo === "administrador" ||
+            tipo === "administrator" ||
+            tipo === "3" ||
+            idTipo === "3";
     }
 
     // ---------- Itens por perfil ----------
@@ -65,7 +82,8 @@
         dashboard: '<path d="M3 13h8V3H3zM13 21h8V11h-8zM13 3v6h8V3zM3 21h8v-6H3z"/>',
         analise: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
         relatorios: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
-        configuracoes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
+        configuracoes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+        planejamento: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15h3M14 15h2M8 18h3"/>'
     };
 
     var itens = [{ href: "index.html", chave: "dashboard", icone: "dashboard" }];
@@ -82,6 +100,13 @@
     }
 
     itens.push({ href: "relatorios.html", chave: "reports", icone: "relatorios" });
+    if (perfil === "administrator") {
+        itens.push({
+            href: "admin.html",
+            chave: "adminPlanning",
+            icone: "planejamento"
+        });
+    }
 
     var paginaAtual = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
 
@@ -99,41 +124,41 @@
 
     var chavePerfil = perfil === "musical-producer" ? "musicalProducer" :
         perfil === "event-producer" ? "eventProducer" :
-        perfil === "administrator" ? "administrator" : "name";
+            perfil === "administrator" ? "administrator" : "name";
 
     var ativoConfig = paginaAtual === "configuracoes.html";
 
     barra.setAttribute("aria-label", txt("sidebar", "mainNavigation"));
     barra.innerHTML =
         '<a class="logo" href="index.html" aria-label="SoundFy">' +
-            "<b>S</b>" +
-            "<span>Sound<span>Fy</span>" +
-                '<small data-i18n="sidebar.tagline">' + escapar(txt("sidebar", "tagline")) + "</small>" +
-            "</span>" +
+        "<b>S</b>" +
+        "<span>Sound<span>Fy</span>" +
+        '<small data-i18n="sidebar.tagline">' + escapar(txt("sidebar", "tagline")) + "</small>" +
+        "</span>" +
         "</a>" +
         '<div class="marca-lema">' +
-            '<i class="marca-eq" aria-hidden="true"><s></s><s></s><s></s><s></s></i>' +
-            '<span data-i18n="sidebar.motto">' + escapar(txt("sidebar", "motto")) + "</span>" +
+        '<i class="marca-eq" aria-hidden="true"><s></s><s></s><s></s><s></s></i>' +
+        '<span data-i18n="sidebar.motto">' + escapar(txt("sidebar", "motto")) + "</span>" +
         "</div>" +
         "<nav>" +
-            '<label data-i18n="navigation.overview">' + escapar(txt("navigation", "overview")) + "</label>" +
-            '<div class="nav-itens">' + itens.map(linkNavegacao).join("") + "</div>" +
+        '<label data-i18n="navigation.overview">' + escapar(txt("navigation", "overview")) + "</label>" +
+        '<div class="nav-itens">' + itens.map(linkNavegacao).join("") + "</div>" +
         "</nav>" +
         '<div class="rodape-lateral">' +
-            '<a href="configuracoes.html"' + (ativoConfig ? ' class="ativo" aria-current="page"' : "") + ">" +
-                '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES.configuracoes + "</svg>" +
-                '<span data-i18n="navigation.settings">' + escapar(txt("navigation", "settings")) + "</span></a>" +
-            '<div class="perfil">' +
-                "<b data-user-initials>" + escapar(iniciais || "U") + "</b>" +
-                "<div>" +
-                    "<strong data-user-name>" + escapar(nomeUsuario) + "</strong>" +
-                    '<small data-i18n="profile.' + chavePerfil + '">' + escapar(txt("profile", chavePerfil)) + "</small>" +
-                "</div>" +
-            "</div>" +
+        '<a href="configuracoes.html"' + (ativoConfig ? ' class="ativo" aria-current="page"' : "") + ">" +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES.configuracoes + "</svg>" +
+        '<span data-i18n="navigation.settings">' + escapar(txt("navigation", "settings")) + "</span></a>" +
+        '<div class="perfil">' +
+        "<b data-user-initials>" + escapar(iniciais || "U") + "</b>" +
+        "<div>" +
+        "<strong data-user-name>" + escapar(nomeUsuario) + "</strong>" +
+        '<small data-i18n="profile.' + chavePerfil + '">' + escapar(txt("profile", chavePerfil)) + "</small>" +
+        "</div>" +
+        "</div>" +
         "</div>" +
         '<div class="sidebar-resumo">' +
-            '<span class="sidebar-resumo-icone" aria-hidden="true">♫</span>' +
-            '<div><strong data-i18n="sidebar.panelTitle">' + escapar(txt("sidebar", "panelTitle")) + '</strong><small data-i18n="sidebar.panelDescription">' + escapar(txt("sidebar", "panelDescription")) + '</small></div>' +
-            '<span class="sidebar-resumo-ponto" aria-hidden="true"></span>' +
+        '<span class="sidebar-resumo-icone" aria-hidden="true">♫</span>' +
+        '<div><strong data-i18n="sidebar.panelTitle">' + escapar(txt("sidebar", "panelTitle")) + '</strong><small data-i18n="sidebar.panelDescription">' + escapar(txt("sidebar", "panelDescription")) + '</small></div>' +
+        '<span class="sidebar-resumo-ponto" aria-hidden="true"></span>' +
         "</div>";
 })();
