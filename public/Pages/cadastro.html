@@ -1,371 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="cadastro.title">SoundFy — Entrar ou criar conta</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="cadastro.title">SoundFy — Entrar ou criar conta</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
-    <link rel="stylesheet" href="../Style/cadastro.css">
+  <link rel="stylesheet" href="../Style/cadastro.css" />
 </head>
 
 <body>
-    <a class="marca" href="home.html">
-        <div class="logo">S</div>
-        <span class="nome">Sound<span class="destaque">Fy</span></span>
-    </a>
+  <a class="marca" href="home.html">
+    <div class="logo">S</div>
+    <span class="nome">Sound<span class="destaque">Fy</span></span>
+  </a>
 
-    <div class="conteudo">
-        <div class="apresentacao">
-            <p class="rotulo" data-i18n="cadastro.marketLabel">INTELIGÊNCIA DE MERCADO MUSICAL</p>
+  <div class="conteudo">
+    <div class="apresentacao">
+      <p class="rotulo" data-i18n="cadastro.marketLabel">
+        INTELIGÊNCIA DE MERCADO MUSICAL
+      </p>
 
-            <h1>
-                <span data-i18n="cadastro.heading">Entre para acompanhar o mercado</span>
-                <span class="destaque" data-i18n="cadastro.headingHighlight">em tempo real.</span>
-            </h1>
+      <h1>
+        <span data-i18n="cadastro.heading">Entre para acompanhar o mercado</span>
+        <span class="destaque" data-i18n="cadastro.headingHighlight">em tempo real.</span>
+      </h1>
 
-            <p class="descricao" data-i18n="cadastro.description">
-                Uma conta SoundFy dá acesso ao dashboard completo de tendências, gêneros e regiões para sua produtora,
-                gravadora ou evento.
-            </p>
-        </div>
-
-        <div class="cartao-acesso">
-            <div class="abas">
-                <button type="button" id="abaEntrar" class="ativo" onclick="MostrarEntrar()" data-i18n="cadastro.login">
-                    Entrar
-                </button>
-
-                <button type="button" id="abaCriar" onclick="MostrarCriar()" data-i18n="cadastro.createAccount">
-                    Criar conta
-                </button>
-            </div>
-
-            <div id="formEntrar" class="formulario ativo">
-                <div class="campo">
-                    <p data-i18n="cadastro.email">E-mail</p>
-
-                    <input id="entrarEmail" type="email" data-i18n-placeholder="cadastro.emailPlaceholder"
-                        placeholder="voce@suaempresa.com">
-                </div>
-
-                <div class="campo">
-                    <p data-i18n="cadastro.password">Senha</p>
-
-                    <input id="entrarSenha" type="password" placeholder="••••••••">
-                </div>
-
-                <a class="esqueci" href="#" data-i18n="cadastro.forgotPassword">
-                    Esqueci minha senha
-                </a>
-
-                <button class="botao-enviar" onclick="Entrar()" data-i18n="cadastro.login">
-                    Entrar
-                </button>
-            </div>
-
-            <div id="formCriar" class="formulario">
-                <div class="campo">
-                    <p data-i18n="cadastro.name">Nome</p>
-
-                    <input id="criarNome" type="text" data-i18n-placeholder="cadastro.namePlaceholder"
-                        placeholder="Seu nome">
-                </div>
-
-                <div class="campo">
-                    <p data-i18n="cadastro.email">E-mail</p>
-
-                    <input id="criarEmail" type="email" data-i18n-placeholder="cadastro.emailPlaceholder"
-                        placeholder="voce@suaempresa.com">
-                </div>
-
-                <div class="campo">
-                    <p data-i18n="Telefone">Telefone</p>
-
-                    <input id="criarTelefone" type="tel" data-i18n-placeholder="(11) 91234 5678"
-                        placeholder="(11) 99999-9999">
-                </div>
-
-                <div class="campo">
-                    <p data-i18n="Tipo de Usuário">Tipo de Usuário</p>
-
-                    <select id="criarTipoUsuario">
-                        <option value="" disabled selected>Selecione uma opção</option>
-                        <option value="Artista">Artista</option>
-                        <option value="Produtor">Produtor</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <p data-i18n="cadastro.password">Senha</p>
-
-                    <input id="criarSenha" type="password" data-i18n-placeholder="cadastro.passwordPlaceholder"
-                        placeholder="Mínimo 8 caracteres">
-                </div>
-
-                <button class="botao-enviar" onclick="Criar()" data-i18n="cadastro.createAccount">
-                    Criar conta
-                </button>
-            </div>
-
-            <p class="status" id="status" data-i18n="cadastro.successMessage">
-                Tudo certo! Redirecionando…
-            </p>
-
-            <p class="rodape" id="dicaEntrar">
-                <span data-i18n="cadastro.noAccount">Ainda não tem conta?</span>
-
-                <button onclick="MostrarCriar()" data-i18n="cadastro.createAccount">
-                    Criar conta
-                </button>
-            </p>
-
-            <p class="rodape" id="dicaCriar" style="display:none;">
-                <span data-i18n="cadastro.hasAccount">Já tem uma conta?</span>
-
-                <button onclick="MostrarEntrar()" data-i18n="cadastro.login">
-                    Entrar
-                </button>
-            </p>
-        </div>
+      <p class="descricao" data-i18n="cadastro.description">
+        Uma conta SoundFy dá acesso ao dashboard completo de tendências,
+        gêneros e regiões para sua produtora, gravadora ou evento.
+      </p>
     </div>
 
-    <script>
-        function MostrarEntrar() {
-            document.getElementById("abaEntrar").className = "ativo";
-            document.getElementById("abaCriar").className = "";
-            document.getElementById("formEntrar").className = "formulario ativo";
-            document.getElementById("formCriar").className = "formulario";
-            document.getElementById("dicaEntrar").style.display = "block";
-            document.getElementById("dicaCriar").style.display = "none";
-            document.getElementById("status").className = "status";
+    <div class="cartao-acesso">
+      <div class="abas">
+        <button type="button" id="abaEntrar" class="ativo" onclick="MostrarEntrar()" data-i18n="cadastro.login">
+          Entrar
+        </button>
+
+        <button type="button" id="abaCriar" onclick="MostrarCriar()" data-i18n="cadastro.createAccount">
+          Criar conta
+        </button>
+      </div>
+
+      <div id="formEntrar" class="formulario ativo">
+        <div class="campo">
+          <p data-i18n="cadastro.email">E-mail</p>
+
+          <input id="entrarEmail" type="email" data-i18n-placeholder="cadastro.emailPlaceholder"
+            placeholder="voce@suaempresa.com" />
+        </div>
+
+        <div class="campo">
+          <p data-i18n="cadastro.password">Senha</p>
+
+          <input id="entrarSenha" type="password" placeholder="••••••••" />
+        </div>
+
+        <a class="esqueci" href="#" data-i18n="cadastro.forgotPassword">
+          Esqueci minha senha
+        </a>
+
+        <button class="botao-enviar" onclick="Entrar()" data-i18n="cadastro.login">
+          Entrar
+        </button>
+      </div>
+
+      <div id="formCriar" class="formulario">
+        <div class="campo">
+          <p data-i18n="cadastro.name">Nome</p>
+
+          <input id="criarNome" type="text" data-i18n-placeholder="cadastro.namePlaceholder" placeholder="Seu nome" />
+        </div>
+
+        <div class="campo">
+          <p data-i18n="cadastro.email">E-mail</p>
+
+          <input id="criarEmail" type="email" data-i18n-placeholder="cadastro.emailPlaceholder"
+            placeholder="voce@suaempresa.com" />
+        </div>
+
+        <div class="campo">
+          <p data-i18n="Telefone">Telefone</p>
+
+          <input id="criarTelefone" type="tel" data-i18n-placeholder="(11) 91234 5678" placeholder="(11) 99999-9999" />
+        </div>
+
+        <div class="campo">
+          <p data-i18n="Tipo de Usuário">Tipo de Usuário</p>
+
+          <select id="criarTipoUsuario">
+            <option value="" disabled selected>Selecione uma opção</option>
+            <option value="1" data-i18n="roles.musicalProducer">Produtor Musical</option>
+            <option value="2" data-i18n="roles.eventProducer">Produtor de Eventos</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <p data-i18n="cadastro.password">Senha</p>
+          <input id="criarSenha" type="password" data-i18n-placeholder="cadastro.passwordPlaceholder"
+            placeholder="Mínimo 8 caracteres">
+        </div>
+
+        <button class="botao-enviar" onclick="Criar()" data-i18n="cadastro.createAccount">
+          Criar conta
+        </button>
+      </div>
+
+      <p class="status" id="status" data-i18n="cadastro.successMessage">
+        Tudo certo! Redirecionando…
+      </p>
+
+      <p class="rodape" id="dicaEntrar">
+        <span data-i18n="cadastro.noAccount">Ainda não tem conta?</span>
+
+        <button onclick="MostrarCriar()" data-i18n="cadastro.createAccount">
+          Criar conta
+        </button>
+      </p>
+
+      <p class="rodape" id="dicaCriar" style="display: none">
+        <span data-i18n="cadastro.hasAccount">Já tem uma conta?</span>
+
+        <button onclick="MostrarEntrar()" data-i18n="cadastro.login">
+          Entrar
+        </button>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function MostrarEntrar() {
+      document.getElementById("abaEntrar").className = "ativo";
+      document.getElementById("abaCriar").className = "";
+      document.getElementById("formEntrar").className = "formulario ativo";
+      document.getElementById("formCriar").className = "formulario";
+      document.getElementById("dicaEntrar").style.display = "block";
+      document.getElementById("dicaCriar").style.display = "none";
+      document.getElementById("status").className = "status";
+    }
+
+    function MostrarCriar() {
+      document.getElementById("abaCriar").className = "ativo";
+      document.getElementById("abaEntrar").className = "";
+      document.getElementById("formCriar").className = "formulario ativo";
+      document.getElementById("formEntrar").className = "formulario";
+      document.getElementById("dicaCriar").style.display = "block";
+      document.getElementById("dicaEntrar").style.display = "none";
+      document.getElementById("status").className = "status";
+    }
+
+
+    async function Entrar() {
+      const emailVar = document.getElementById("entrarEmail").value.trim();
+      const senhaVar = document.getElementById("entrarSenha").value;
+      const status = document.getElementById("status");
+
+      if (!emailVar || !senhaVar) {
+        status.textContent = "Preencha todos os campos para entrar.";
+        status.className = "status mostrar";
+        return;
+      }
+
+      try {
+        const resposta = await fetch("/usuarios/autenticar", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            emailServer: emailVar,
+            senhaServer: senhaVar
+          })
+        });
+
+        const json = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(json.mensagem || "Erro ao realizar login.");
         }
 
-        function MostrarCriar() {
-            document.getElementById("abaCriar").className = "ativo";
-            document.getElementById("abaEntrar").className = "";
-            document.getElementById("formCriar").className = "formulario ativo";
-            document.getElementById("formEntrar").className = "formulario";
-            document.getElementById("dicaCriar").style.display = "block";
-            document.getElementById("dicaEntrar").style.display = "none";
-            document.getElementById("status").className = "status";
+        sessionStorage.setItem("EMAIL_USUARIO", json.email);
+        sessionStorage.setItem("NOME_USUARIO", json.nome);
+        sessionStorage.setItem("ID_USUARIO", json.id);
+        sessionStorage.setItem("TIPO_USUARIO", json.tipoUsuario);
+        sessionStorage.setItem("ID_TIPO_USUARIO", json.fkTipoUsuario);
+        sessionStorage.setItem("TOKEN_USUARIO", json.token);
+
+        status.textContent = "Login realizado com sucesso! Redirecionando...";
+        status.className = "status mostrar";
+
+        setTimeout(() => {
+          window.location.href = Number(json.fkTipoUsuario) === 3 ? "admin.html" : "index.html";
+        }, 1000);
+
+      } catch (erro) {
+        console.error("Erro no login:", erro);
+        status.textContent = erro.message;
+        status.className = "status mostrar";
+      }
+    }
+
+
+
+    async function Criar() {
+      const nomeVar = document.getElementById("criarNome").value.trim();
+      const emailVar = document.getElementById("criarEmail").value.trim();
+      const telefoneVar = document.getElementById("criarTelefone").value.trim();
+      const tipoUsuarioVar = document.getElementById("criarTipoUsuario").value;
+      const senhaVar = document.getElementById("criarSenha").value;
+      const status = document.getElementById("status");
+
+      if (!nomeVar || !emailVar || !tipoUsuarioVar || !senhaVar) {
+        status.textContent = "Preencha os campos obrigatórios.";
+        status.className = "status mostrar";
+        return;
+      }
+
+      if (senhaVar.length < 8 || senhaVar.length > 50) {
+        status.textContent = "A senha deve possuir entre 8 e 50 caracteres.";
+        status.className = "status mostrar";
+        return;
+      }
+
+      try {
+        const resposta = await fetch("/usuarios/cadastrar", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            nomeServer: nomeVar,
+            emailServer: emailVar,
+            telefoneServer: telefoneVar,
+            tipoUsuarioServer: tipoUsuarioVar,
+            senhaServer: senhaVar
+          })
+        });
+
+        const json = await resposta.json();
+
+        if (!resposta.ok) {
+          throw new Error(json.mensagem || "Erro ao cadastrar usuário.");
         }
 
-        // A API pode retornar o registro diretamente, dentro de "usuario"/"data"
-        // ou como uma lista de registros. Centralizamos a leitura para manter
-        // cadastro, login e dashboard usando as mesmas chaves de sessão.
-        function extrairDadosUsuario(respostaApi) {
-            let registro = respostaApi;
+        sessionStorage.setItem("NOME_USUARIO", json.nome);
+        sessionStorage.setItem("EMAIL_USUARIO", json.email);
+        sessionStorage.setItem("ID_USUARIO", json.id);
+        sessionStorage.setItem("TIPO_USUARIO", json.tipoUsuario);
+        sessionStorage.setItem("ID_TIPO_USUARIO", json.fkTipoUsuario);
+        sessionStorage.setItem("TOKEN_USUARIO", json.token);
 
-            if (Array.isArray(registro)) {
-                registro = registro[0];
-            }
+        status.textContent = "Cadastro realizado com sucesso! Redirecionando...";
+        status.className = "status mostrar";
 
-            if (registro && typeof registro === "object") {
-                registro = registro.usuario || registro.user || registro.dados ||
-                    registro.data || registro.resultado || registro;
-            }
+        setTimeout(() => {
+          window.location.href = Number(json.fkTipoUsuario) === 3 ? "admin.html" : "index.html";
+        }, 1000);
 
-            if (Array.isArray(registro)) {
-                registro = registro[0];
-            }
+      } catch (erro) {
+        console.error("Erro no cadastro:", erro);
+        status.textContent = erro.message;
+        status.className = "status mostrar";
+      }
+    }
 
-            if (!registro || typeof registro !== "object") return null;
+  </script>
 
-            const nome = registro.nome ?? registro.nomeUsuario ?? registro.name;
-            const email = registro.email ?? registro.emailUsuario;
-            const id = registro.id ?? registro.idUsuario ?? registro.usuarioId;
-            const tipoBruto = registro.tipoUsuario ?? registro.tipo ??
-                registro.perfil ?? registro.userType ?? registro.tipo_usuario;
-            const tipo = String(tipoBruto ?? "").trim().toLowerCase();
-
-            if (typeof nome !== "string" || !nome.trim() ||
-                typeof email !== "string" || !email.trim() ||
-                (tipo !== "artista" && tipo !== "produtor")) {
-                return null;
-            }
-
-            return {
-                nome: nome.trim(),
-                email: email.trim(),
-                id: id == null ? "" : String(id),
-                tipoUsuario: tipo
-            };
-        }
-
-        function salvarSessaoUsuario(usuario) {
-            // Remove dados de uma conta anterior antes de gravar a nova.
-            sessionStorage.removeItem("EMAIL_USUARIO");
-            sessionStorage.removeItem("NOME_USUARIO");
-            sessionStorage.removeItem("ID_USUARIO");
-            sessionStorage.removeItem("TIPO_USUARIO");
-
-            sessionStorage.setItem("EMAIL_USUARIO", usuario.email);
-            sessionStorage.setItem("NOME_USUARIO", usuario.nome);
-            if (usuario.id) sessionStorage.setItem("ID_USUARIO", usuario.id);
-            sessionStorage.setItem("TIPO_USUARIO", usuario.tipoUsuario);
-        }
-
-        function mostrarStatus(status, mensagem) {
-            status.textContent = mensagem;
-            status.className = "status mostrar";
-        }
-
-        function Entrar() {
-            const emailVar = document.getElementById("entrarEmail").value.trim();
-            const senhaVar = document.getElementById("entrarSenha").value;
-            const status = document.getElementById("status");
-
-            if (!emailVar || !senhaVar) {
-                mostrarStatus(status, "Preencha todos os campos para entrar.");
-                return false;
-            }
-
-            fetch("/usuarios/autenticar", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    emailServer: emailVar,
-                    senhaServer: senhaVar
-                })
-            }).then(async function (resposta) {
-                if (!resposta.ok) {
-                    const texto = await resposta.text();
-                    mostrarStatus(status, texto || "Erro ao realizar login.");
-                    return;
-                }
-
-                const json = await resposta.json();
-                const usuario = extrairDadosUsuario(json);
-
-                if (!usuario) {
-                    // Não mantém sessão antiga nem inventa perfil quando a API
-                    // não devolve os dados mínimos para identificar a conta.
-                    sessionStorage.removeItem("EMAIL_USUARIO");
-                    sessionStorage.removeItem("NOME_USUARIO");
-                    sessionStorage.removeItem("ID_USUARIO");
-                    sessionStorage.removeItem("TIPO_USUARIO");
-                    mostrarStatus(status,
-                        "Login autenticado, mas os dados do perfil não vieram em um formato reconhecido. Verifique a resposta da API /usuarios/autenticar.");
-                    return;
-                }
-
-                salvarSessaoUsuario(usuario);
-                mostrarStatus(status, "Login realizado com sucesso! Redirecionando...");
-                setTimeout(function () {
-                    window.location.href = "index.html";
-                }, 1000);
-            }).catch(function (erro) {
-                // Não registrar credenciais ou dados sensíveis no console.
-                mostrarStatus(status, "Houve um erro ao tentar realizar o login.");
-            });
-
-            return false;
-        }
-
-        function Criar() {
-            let nomeVar = document.getElementById("criarNome").value;
-            let emailVar = document.getElementById("criarEmail").value;
-            let telefoneVar = document.getElementById("criarTelefone").value;
-            let tipoUsuarioVar = document.getElementById("criarTipoUsuario").value;
-            let senhaVar = document.getElementById("criarSenha").value;
-            let status = document.getElementById("status");
-
-            // Lógica de Validação (baseada no seu modelo de referência)
-            let restricaoNome = ['@', '#', '$', '*', '/', '<', '>', '!', '%', '&', '?', '=', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-            let nomeTamanho = nomeVar.length;
-            let senhaTamanho = senhaVar.length;
-
-            let temCaracterProibido = false;
-            for (let i = 0; i < restricaoNome.length; i++) {
-                let indiceLista = restricaoNome[i];
-                if (nomeVar.includes(indiceLista)) {
-                    temCaracterProibido = true;
-                    break;
-                }
-            }
-
-            // 1. Validação do Nome
-            if (nomeVar == '' || nomeTamanho < 3 || temCaracterProibido) {
-                status.textContent = 'O nome precisa ter pelo menos 3 caracteres e não pode conter números nem símbolos.';
-                status.className = "status mostrar";
-                return false;
-            }
-
-            // 2. Validação do E-mail
-            if (emailVar == '' || !emailVar.includes('@') || !emailVar.includes('.') || emailVar.includes(' ')) {
-                status.textContent = 'O e-mail precisa ter @ e . para ser válido (sem espaços).';
-                status.className = "status mostrar";
-                return false;
-            }
-
-            // 3. Validação de Telefone e Tipo de Usuário (Campos presentes no seu formulário)
-            if (telefoneVar == '' || tipoUsuarioVar == '') {
-                status.textContent = 'Preencha todos os campos para cadastrar.';
-                status.className = "status mostrar";
-                return false;
-            }
-
-            // 4. Validação da Senha
-            if (senhaVar == '' || senhaTamanho < 8 || senhaVar.includes(' ')) {
-                status.textContent = 'A senha precisa ter no mínimo 8 caracteres e não pode conter espaços.';
-                status.className = "status mostrar";
-                return false;
-            }
-
-            // Se passar por todas as validações, envia os dados
-            fetch("/usuarios/cadastrar", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    nomeServer: nomeVar,
-                    emailServer: emailVar,
-                    telefoneServer: telefoneVar,
-                    tipoUsuarioServer: tipoUsuarioVar,
-                    senhaServer: senhaVar
-                })
-            }).then(function (resposta) {
-                if (resposta.ok) {
-                    salvarSessaoUsuario({
-                        nome: nomeVar.trim(),
-                        email: emailVar.trim(),
-                        id: "",
-                        tipoUsuario: String(tipoUsuarioVar).trim().toLowerCase()
-                    });
-
-                    status.textContent = "Cadastro realizado com sucesso! Redirecionando...";
-                    status.className = "status mostrar";
-
-                    setTimeout(function () {
-                        window.location.href = "index.html";
-                    }, 1000);
-                } else {
-                    resposta.text().then(texto => {
-                        status.textContent = texto || "Erro ao cadastrar.";
-                        status.className = "status mostrar";
-                    });
-                }
-            }).catch(function (erro) {
-                console.log("Erro na requisição: ", erro);
-                status.textContent = "Houve um erro ao tentar realizar o cadastro.";
-                status.className = "status mostrar";
-            });
-
-            return false;
-        }
-    </script>
-
-    <script src="../JS/sessao.js"></script>
-    <script src="../JS/i18n.js"></script>
-    <script src="../JS/translate.js"></script>
+  <script src="../JS/sessao.js"></script>
+  <script src="../JS/i18n.js"></script>
+  <script src="../JS/translate.js"></script>
 </body>
 
 </html>

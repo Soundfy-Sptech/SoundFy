@@ -1,3 +1,40 @@
+
+function formatarDataTopo(language) {
+    const locales = {
+        pt: "pt-BR",
+        en: "en-US",
+        es: "es-ES"
+    };
+
+    const locale = locales[language] || "pt-BR";
+
+    const partes = new Intl.DateTimeFormat(locale, {
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+    }).formatToParts(new Date());
+
+    const pegar = function (tipo) {
+        const parte = partes.find(function (item) {
+            return item.type === tipo;
+        });
+
+        return parte ? parte.value : "";
+    };
+
+    const semana = pegar("weekday");
+    const dia = pegar("day");
+    const mes = pegar("month").replace(".", "");
+    const ano = pegar("year");
+
+    const texto = language === "en"
+        ? `${semana}, ${mes} ${dia} ${ano}`
+        : `${semana}, ${dia} ${mes} ${ano}`;
+
+    return texto.toLocaleUpperCase(locale);
+}
+
 function lerParametros(element) {
     const bruto = element.getAttribute("data-i18n-params");
 
@@ -13,15 +50,10 @@ function lerParametros(element) {
     }
 }
 
-function textoComPrimeiraMaiuscula(texto) {
-    return texto.charAt(0).toLocaleUpperCase(currentLocale()) + texto.slice(1);
-}
-
 function aplicarTraducoes() {
     document.querySelectorAll("[data-i18n]").forEach(function (element) {
         const key = element.getAttribute("data-i18n");
 
-        // Sem tradução disponível: mantém o texto que já está no HTML.
         if (!tExists(key)) {
             console.warn("[i18n] chave ausente:", key);
             return;
@@ -46,7 +78,6 @@ function aplicarTraducoes() {
         }
     });
 
-    // Rótulos de <optgroup>
     document.querySelectorAll("[data-i18n-label]").forEach(function (element) {
         const key = element.getAttribute("data-i18n-label");
 
@@ -55,7 +86,6 @@ function aplicarTraducoes() {
         }
     });
 
-    // Valor padrão de campos (só enquanto o usuário não editou o campo)
     document.querySelectorAll("[data-i18n-value]").forEach(function (element) {
         const key = element.getAttribute("data-i18n-value");
 
@@ -70,32 +100,37 @@ function aplicarTraducoes() {
         }
     });
 
-    // Números formatados conforme o idioma (valor original preservado)
     document.querySelectorAll("[data-i18n-number]").forEach(function (element) {
-        element.textContent = formatNumber(element.getAttribute("data-i18n-number"));
+        element.textContent = formatNumber(
+            element.getAttribute("data-i18n-number")
+        );
     });
 
-    // Data de hoje por extenso, no idioma selecionado
     document.querySelectorAll("[data-i18n-date]").forEach(function (element) {
-        element.textContent = textoComPrimeiraMaiuscula(
-            new Date().toLocaleDateString(currentLocale(), {
-                weekday: "long",
-                day: "numeric",
-                month: "long"
-            })
-        );
+        element.textContent = formatarDataTopo(window.currentLanguage());
     });
 
     document.documentElement.lang = currentLocale();
 }
 
 async function translatePage(language) {
-    await loadLanguage(language || localStorage.getItem("soundfy-language") || "pt");
+    try {
+        await loadLanguage(
+            language || localStorage.getItem("soundfy-language") || "pt"
+        );
+    } catch (erro) {
+        console.error(erro);
+        return;
+    }
 
     aplicarTraducoes();
 
+    window.notifyLanguageReady();
+
     document.dispatchEvent(new CustomEvent("soundfy:languagechange", {
-        detail: { language: window.currentLanguage() }
+        detail: {
+            language: window.currentLanguage()
+        }
     }));
 }
 
@@ -106,7 +141,6 @@ async function changeLanguage(language) {
 window.translatePage = translatePage;
 window.changeLanguage = changeLanguage;
 
-// Ao voltar para a página pelo histórico (cache do navegador), reaplica o idioma salvo.
 window.addEventListener("pageshow", function (evento) {
     if (evento.persisted) {
         translatePage();

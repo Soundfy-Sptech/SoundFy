@@ -1,3 +1,4 @@
+
 let translations = {};
 
 let currentLanguage = localStorage.getItem("soundfy-language") || "pt";
@@ -10,6 +11,9 @@ const localesPorIdioma = {
     es: "es-ES"
 };
 
+let languageReady = false;
+const languageReadyCallbacks = [];
+
 window.i18nLoaded = false;
 
 async function loadLanguage(language) {
@@ -17,7 +21,7 @@ async function loadLanguage(language) {
         language = "pt";
     }
 
-    const response = await fetch(`../locales/${language}.json`);
+    const response = await fetch(`/locales/${language}.json`);
 
     if (!response.ok) {
         throw new Error(`Não foi possível carregar o idioma: ${language}`);
@@ -28,6 +32,17 @@ async function loadLanguage(language) {
     window.i18nLoaded = true;
 
     localStorage.setItem("soundfy-language", language);
+
+    try {
+        localStorage.setItem("soundfy-sidebar-i18n", JSON.stringify({
+            language: language,
+            navigation: translations.navigation,
+            sidebar: translations.sidebar,
+            profile: translations.profile
+        }));
+    } catch (erro) {
+        // A barra lateral utiliza os textos padrão.
+    }
 }
 
 function buscarTraducao(key) {
@@ -40,12 +55,10 @@ function buscarTraducao(key) {
     return value;
 }
 
-// Idioma e locale (pt-BR, en-US, es-ES) atualmente aplicados.
 function currentLocale() {
     return localesPorIdioma[currentLanguage] || "pt-BR";
 }
 
-// Formata números conforme o idioma. O valor é preservado; só muda a pontuação.
 function formatNumber(valor, opcoes) {
     return Number(valor).toLocaleString(currentLocale(), Object.assign({
         maximumFractionDigits: 2,
@@ -61,7 +74,9 @@ function aplicarParametros(texto, params) {
 
         const valor = params[nome];
 
-        return typeof valor === "number" ? formatNumber(valor) : String(valor);
+        return typeof valor === "number"
+            ? formatNumber(valor)
+            : String(valor);
     });
 }
 
@@ -69,24 +84,45 @@ function tExists(key) {
     return typeof buscarTraducao(key) === "string";
 }
 
-// t("chave") ou t("chave", { n: 10 }) para textos com {n}.
-function t(key, params) {
+function t(key, fallbackOuParams) {
     const value = buscarTraducao(key);
 
-    if (typeof value !== "string" || value === "") {
-        return key;
+    if (typeof value !== "string") {
+        return fallbackOuParams !== undefined &&
+            typeof fallbackOuParams !== "object"
+            ? fallbackOuParams
+            : key;
     }
 
-    return params ? aplicarParametros(value, params) : value;
+    if (fallbackOuParams && typeof fallbackOuParams === "object") {
+        return aplicarParametros(value, fallbackOuParams);
+    }
+
+    return value;
 }
 
-// Executa a função quando o idioma estiver carregado e a cada nova troca de idioma.
 function onLanguageReady(callback) {
-    document.addEventListener("soundfy:languagechange", callback);
+    if (typeof callback !== "function") {
+        return;
+    }
 
-    if (window.i18nLoaded) {
+    languageReadyCallbacks.push(callback);
+
+    if (languageReady) {
         callback();
     }
+}
+
+function notifyLanguageReady() {
+    languageReady = true;
+
+    languageReadyCallbacks.forEach(function (callback) {
+        try {
+            callback();
+        } catch (erro) {
+            console.error("Erro ao atualizar a página após carregar o idioma:", erro);
+        }
+    });
 }
 
 window.t = t;
@@ -96,3 +132,4 @@ window.currentLanguage = () => currentLanguage;
 window.currentLocale = currentLocale;
 window.formatNumber = formatNumber;
 window.onLanguageReady = onLanguageReady;
+window.notifyLanguageReady = notifyLanguageReady;

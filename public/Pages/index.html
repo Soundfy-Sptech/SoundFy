@@ -5,73 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="index.title">SoundFy — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap">
     <link rel="stylesheet" href="../Style/style.css">
-    <script src="../JS/sidebar-perfil.js"></script>
 </head>
 
-<body>
-    <aside class="barra-lateral">
-        <a class="logo" href="index.html">
-            <b>S</b>
-            <span>Sound<span>Fy</span></span>
-        </a>
-
-        <div class="espaco-trabalho">
-            <b>ST</b>
-            <div>
-                <strong data-i18n="workspace.title">Análise Musical</strong>
-                <small data-i18n="workspace.professional">Espaço de trabalho profissional</small>
-            </div>
-            <i>⌄</i>
-        </div>
-
-        <nav>
-            <label data-i18n="navigation.overview">VISÃO GERAL</label>
-
-            <a class="ativo" href="index.html">
-                <span data-i18n="navigation.dashboard">Dashboard</span>
-            </a>
-
-            <a href="regioes.html">
-                <span data-i18n="navigation.regions">Regiões</span>
-            </a>
-
-            <div data-role-section="artist">
-                <label data-i18n="navigation.artistArea">ÁREA DO ARTISTA</label>
-
-            <a href="artista.html">
-                <span data-i18n="navigation.artistProfile">Meu perfil de artista</span>
-            </a>
-            </div>
-
-            <div data-role-section="producer">
-                <label data-i18n="navigation.producerArea">ÁREA DO PRODUTOR</label>
-
-            <a href="produtor.html">
-                <span data-i18n="navigation.production">Área de produção</span>
-            </a>
-            </div>
-
-            <label data-i18n="navigation.analysis">ANÁLISES</label>
-
-            <a href="relatorios.html">
-                <span data-i18n="navigation.reports">Relatórios</span>
-            </a>
-        </nav>
-
-        <div class="rodape-lateral">
-            <a href="configuracoes.html">⚙ <span data-i18n="navigation.settings">Configurações</span></a>
-
-            <div class="perfil">
-                <b data-user-initials>U</b>
-                <div>
-                    <strong data-user-name>Usuário</strong>
-                    <small data-role-section="artist" data-i18n="profile.artist">Artista</small>
-                    <small data-role-section="producer" data-i18n="profile.producer">Produtor</small>
-                </div>
-            </div>
-        </div>
-    </aside>
+<body class="pagina-dashboard">
+    <aside class="barra-lateral" id="barra-lateral"></aside>
+    <script src="../JS/sidebar.js"></script>
 
     <main>
         <header>
@@ -81,6 +23,7 @@
                 <span data-i18n="workspace.name">SoundFy Studio</span>
                 <b>/</b>
                 <strong data-i18n="navigation.dashboard">Dashboard</strong>
+                
             </div>
 
             <div class="logo-mobile">
@@ -99,8 +42,7 @@
                     <div class="menu-perfil" id="perfil-menu" hidden>
                         <div class="menu-perfil-info">
                             <strong data-user-name>Usuário</strong>
-                            <small data-role-section="artist" data-i18n="profile.artist">Artista</small>
-                            <small data-role-section="producer" data-i18n="profile.producer">Produtor</small>
+                            <small data-user-role>Usuário</small>
                         </div>
 
                         <a href="configuracoes.html" data-i18n="navigation.settings">
@@ -129,47 +71,38 @@
         <section class="indicadores">
             <article class="kpi-card">
                 <div class="kpi-header">
-                    <span data-i18n="index.leadGenre">Gênero Líder</span>
-                    <span class="kpi-badge positivo" data-i18n="index.leadGenreBadge">#1 em 3 de 5 regiões</span>
+                    <span data-i18n="index.kpiStreams">Total de Streams</span>
+                    <span class="kpi-badge positivo" data-i18n="index.registered">Cadastrados</span>
                 </div>
-                <strong class="kpi-valor">Sertanejo</strong>
-                <small class="kpi-meta">
-                    <em data-i18n="common.millionPts" data-i18n-params='{"n":2.44}'>2,44 mi pts</em>
-                    <span data-i18n="index.leadGenreMeta">contra 2,38 mi do Arrocha (2º)</span>
-                </small>
+                <strong class="kpi-valor" id="kpi-total-streams">0</strong>
+                <small class="kpi-meta" data-i18n="index.kpiStreamsMeta">Streams registrados no consumo musical</small>
             </article>
 
             <article class="kpi-card">
                 <div class="kpi-header">
-                    <span data-i18n="index.monitoredGenres">Gêneros Monitorados</span>
-                    <span class="kpi-badge neutro" data-i18n="index.genresBadge">+2 categorias gerais</span>
+                    <span data-i18n="index.kpiGenres">Gêneros Monitorados</span>
+                    <span class="kpi-badge neutro" data-i18n="index.registered">Cadastrados</span>
                 </div>
-                <strong class="kpi-valor">15</strong>
-                <small class="kpi-meta">
-                    <span data-i18n="index.genresMeta">além de “Outros” e “Não identificado”</span>
-                </small>
+                <strong class="kpi-valor" id="kpi-total-generos">0</strong>
+                <small class="kpi-meta" data-i18n="index.kpiGenresMeta">Gêneros disponíveis na base</small>
             </article>
 
             <article class="kpi-card">
                 <div class="kpi-header">
-                    <span data-i18n="index.analyzedRegions">Regiões Analisadas</span>
-                    <span class="kpi-badge positivo" data-i18n="index.regionsBadge">16 cidades</span>
+                    <span data-i18n="index.kpiRegions">Regiões Analisadas</span>
+                    <span class="kpi-badge positivo" data-i18n="index.registered">Cadastrados</span>
                 </div>
-                <strong class="kpi-valor">5</strong>
-                <small class="kpi-meta">
-                    <span data-i18n="index.regionsMeta">até 119 semanas de paradas por cidade</span>
-                </small>
+                <strong class="kpi-valor" id="kpi-total-regioes">0</strong>
+                <small class="kpi-meta" data-i18n="index.kpiRegionsMeta">Regiões disponíveis na base</small>
             </article>
 
             <article class="kpi-card">
                 <div class="kpi-header">
-                    <span data-i18n="index.nationalArtists">Artistas em Todas as Regiões</span>
-                    <span class="kpi-badge alerta" data-i18n="index.artistsBadge">de 1.085 na base</span>
+                    <span data-i18n="index.kpiArtists">Artistas Monitorados</span>
+                    <span class="kpi-badge alerta" data-i18n="index.registered">Cadastrados</span>
                 </div>
-                <strong class="kpi-valor">371</strong>
-                <small class="kpi-meta">
-                    <span data-i18n="index.artistsMeta">319 aparecem em apenas uma região</span>
-                </small>
+                <strong class="kpi-valor" id="kpi-total-artistas">0</strong>
+                <small class="kpi-meta" data-i18n="index.kpiArtistsMeta">Artistas disponíveis na base</small>
             </article>
         </section>
 
@@ -178,116 +111,48 @@
                 <div class="painel-cabecalho">
                     <div>
                         <p data-i18n="index.marketView">VISÃO DE MERCADO</p>
-                        <h2 data-i18n="index.leadGenresByRegion">Gêneros Líderes por Região</h2>
+                        <h2 data-i18n="index.marketGenresByRegion">Gêneros mais ouvidos por região</h2>
                     </div>
-                    <button class="filtro" data-i18n="index.avgPerCity">Média por cidade</button>
                 </div>
 
                 <div class="explicacao-grafico">
-                    <strong data-i18n="index.twoGenresLead">Dois gêneros dominam:</strong>
-                    <span data-i18n="index.twoGenresExplanation">Sertanejo e Arrocha ocupam as duas primeiras posições
-                        em todas as 5 regiões. Cada ponto do gráfico é uma região, comparada pela pontuação média por
-                        cidade.</span>
+                    <strong data-i18n="index.streamsDistribution">Distribuição de streams</strong>
+                    <span data-i18n="index.regionGenreExplanation">Comparativo dos gêneros musicais com maior volume de streams em cada região, conforme os registros do banco de dados.</span>
                 </div>
 
-                <div class="legenda">
-                    <span>
-                        <i class="ponto-primario"></i>
-                        <span data-i18n="index.legendSertanejo">Sertanejo</span>
-                    </span>
-                    <span>
-                        <i class="ponto-secundario"></i>
-                        <span data-i18n="index.legendArrocha">Arrocha</span>
-                    </span>
-                </div>
-
-                <div class="grafico">
-                    <div class="eixo">
-                        <span data-i18n="index.axisThousands" data-i18n-params='{"n":240}'>240 mil</span>
-                        <span data-i18n="index.axisThousands" data-i18n-params='{"n":180}'>180 mil</span>
-                        <span data-i18n="index.axisThousands" data-i18n-params='{"n":120}'>120 mil</span>
-                        <span data-i18n="index.axisThousands" data-i18n-params='{"n":60}'>60 mil</span>
-                        <span>0</span>
-                    </div>
-
-                    <div class="grafico-area">
-                        <div class="line l1"></div>
-                        <div class="line l2"></div>
-                        <div class="line l3"></div>
-                        <div class="line l4"></div>
-
-                        <svg viewBox="0 0 700 220" preserveAspectRatio="none"
-                            aria-label="Gráfico da pontuação média por cidade de Sertanejo e Arrocha em cada região"
-                            data-i18n-aria-label="index.chartAria">
-                            <path class="area"
-                                d="M0 107.8 L175 127.3 L350 33.1 L525 87.5 L700 69.3 L700 220 L0 220Z">
-                            </path>
-                            <path class="tendencia"
-                                d="M0 107.8 L175 127.3 L350 33.1 L525 87.5 L700 69.3">
-                            </path>
-                            <path class="tendencia linha-secundaria"
-                                d="M0 95.5 L175 102.0 L350 51.0 L525 96.4 L700 85.3">
-                            </path>
-                        </svg>
-
-                        <div class="datas">
-                            <span data-i18n="index.north">Norte</span>
-                            <span data-i18n="index.northeast">Nordeste</span>
-                            <span data-i18n="index.centralWest">Centro-Oeste</span>
-                            <span data-i18n="index.southeast">Sudeste</span>
-                            <span data-i18n="index.south">Sul</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="resumo-tendencia">
-                    <div>
-                        <span data-i18n="index.arrochaLeads">Arrocha lidera em</span>
-                        <strong data-i18n="index.regionsCount" data-i18n-params='{"n":2}'>2 regiões</strong>
-                    </div>
-                    <div>
-                        <span data-i18n="index.sertanejoLeads">Sertanejo lidera em</span>
-                        <strong data-i18n="index.regionsCount" data-i18n-params='{"n":3}'>3 regiões</strong>
-                    </div>
-                    <div>
-                        <span data-i18n="index.biggestGap">Maior vantagem (Nordeste)</span>
-                        <strong class="texto-positivo" data-i18n="common.pts" data-i18n-params='{"n":27661}'>27.661 pts</strong>
-                    </div>
+                <div id="grafico-generos-regiao" class="lista-regioes">
+                    <p class="mensagem-dashboard" data-i18n="index.loadingDashboard">Carregando dados do painel...</p>
                 </div>
             </article>
 
             <article class="painel insight" id="insights">
                 <div class="painel-cabecalho">
                     <div>
-                        <p data-i18n="index.dataInsight">INSIGHT DOS DADOS</p>
-                        <h2><b data-i18n="index.regionalHighlight">Destaque Regional</b></h2>
+                        <p data-i18n="index.marketHighlight">DESTAQUE DO MERCADO</p>
+                        <h2 data-i18n="index.featuredGenre">Gênero em destaque</h2>
                     </div>
-                    <mark data-i18n="index.regional">REGIONAL</mark>
+                    <mark data-i18n="index.general">GERAL</mark>
                 </div>
 
                 <div class="corpo-insight">
-                    <h3 data-i18n="index.forroTitle">Forró/Piseiro no Nordeste</h3>
+                    <h3 id="insight-genero">Aguardando dados</h3>
                     <div class="crescimento-tag">
-                        <strong data-i18n-number="100012">100.012</strong>
-                        <small data-i18n="index.avgPtsPerCity">pts médios por cidade</small>
+                        <strong id="insight-streams">0</strong>
+                        <small data-i18n="index.streamsRecorded">streams registrados</small>
                     </div>
-                    <p data-i18n="index.forroDescription">O Nordeste tem a maior pontuação média por cidade do gênero,
-                        à frente do Norte (73.740) e mais de 2,5 vezes acima do Centro-Oeste, Sudeste e Sul
-                        (entre 33 mil e 39 mil).</p>
+                    <p id="insight-descricao">O gênero com maior volume de streams será exibido aqui após o carregamento dos dados.</p>
                 </div>
 
                 <div class="meta">
                     <div>
-                        <span data-i18n="index.highlightRegion">Região Destaque</span>
-                        <strong data-i18n="index.northeast">Nordeste</strong>
+                        <span data-i18n="index.registeredGenres">Gêneros cadastrados</span>
+                        <strong id="insight-qtd-generos">0</strong>
                     </div>
                     <div>
-                        <span data-i18n="index.genreRank">Posição na região</span>
-                        <strong class="texto-positivo" data-i18n="index.thirdPlace">3º lugar</strong>
+                        <span data-i18n="index.registeredRegions">Regiões cadastradas</span>
+                        <strong id="insight-qtd-regioes">0</strong>
                     </div>
                 </div>
-
-                <button class="botao-acao" data-i18n="index.viewFullAnalysis">Ver Análise Completa →</button>
             </article>
         </section>
 
@@ -296,117 +161,25 @@
                 <div class="painel-cabecalho">
                     <div>
                         <p data-i18n="index.rankingNoGeneral">RANKING · SEM CATEGORIAS GERAIS</p>
-                        <h2 data-i18n="index.topGenresByScore">Gêneros com Maior Pontuação</h2>
+                        <h2 data-i18n="index.rankingStreams">Gêneros com mais streams</h2>
                     </div>
-                    <a class="link-ver-mais" href="#generos" data-i18n="index.viewAll">Ver todos →</a>
                 </div>
 
-                <div class="lista-rank">
-                    <div class="item-rank">
-                        <span class="posicao">01</span>
-                        <div class="info">
-                            <strong>Sertanejo</strong>
-                            <small data-i18n="common.appearances" data-i18n-params='{"n":93903}'>93.903 aparições</small>
-                        </div>
-                        <span class="variacao positivo" data-i18n="common.millionPts" data-i18n-params='{"n":2.44}'>2,44 mi pts</span>
-                    </div>
-
-                    <div class="item-rank">
-                        <span class="posicao">02</span>
-                        <div class="info">
-                            <strong>Arrocha</strong>
-                            <small data-i18n="common.appearances" data-i18n-params='{"n":100651}'>100.651 aparições</small>
-                        </div>
-                        <span class="variacao positivo" data-i18n="common.millionPts" data-i18n-params='{"n":2.38}'>2,38 mi pts</span>
-                    </div>
-
-                    <div class="item-rank">
-                        <span class="posicao">03</span>
-                        <div class="info">
-                            <strong>Funk</strong>
-                            <small data-i18n="common.appearances" data-i18n-params='{"n":46282}'>46.282 aparições</small>
-                        </div>
-                        <span class="variacao positivo" data-i18n="common.thousandPts" data-i18n-params='{"n":914.9}'>914,9 mil pts</span>
-                    </div>
-
-                    <div class="item-rank">
-                        <span class="posicao">04</span>
-                        <div class="info">
-                            <strong>Trap/Rap/Hip-Hop</strong>
-                            <small data-i18n="common.appearances" data-i18n-params='{"n":33382}'>33.382 aparições</small>
-                        </div>
-                        <span class="variacao positivo" data-i18n="common.thousandPts" data-i18n-params='{"n":854.5}'>854,5 mil pts</span>
-                    </div>
-
-                    <div class="item-rank">
-                        <span class="posicao">05</span>
-                        <div class="info">
-                            <strong>Forró/Piseiro</strong>
-                            <small data-i18n="common.appearances" data-i18n-params='{"n":37140}'>37.140 aparições</small>
-                        </div>
-                        <span class="variacao positivo" data-i18n="common.thousandPts" data-i18n-params='{"n":842.1}'>842,1 mil pts</span>
-                    </div>
+                <div class="lista-rank" id="ranking-generos">
+                    <p class="mensagem-dashboard" data-i18n="index.loadingRanking">Carregando ranking...</p>
                 </div>
             </article>
 
             <article class="painel" id="regioes">
                 <div class="painel-cabecalho">
                     <div>
-                        <p data-i18n="index.geographyAvg">GEOGRAFIA · MÉDIA POR CIDADE</p>
+                        <p data-i18n="index.geographyArtists">GEOGRAFIA · ARTISTAS POR REGIÃO</p>
                         <h2 data-i18n="index.topArtistByRegion">Artista Nº 1 por Região</h2>
                     </div>
                 </div>
 
-                <div class="lista-regioes">
-                    <div class="item-regiao">
-                        <div class="regiao-info">
-                            <span data-i18n="index.centralWest">Centro-Oeste</span>
-                            <strong data-i18n="index.artistPts" data-i18n-params='{"artist":"Henrique &amp; Juliano","pts":40356}'>Henrique &amp; Juliano · 40.356 pts</strong>
-                        </div>
-                        <div class="barra-fundo">
-                            <div class="barra-progresso" style="width: 100%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="item-regiao">
-                        <div class="regiao-info">
-                            <span data-i18n="index.south">Sul</span>
-                            <strong data-i18n="index.artistPts" data-i18n-params='{"artist":"Henrique &amp; Juliano","pts":24756}'>Henrique &amp; Juliano · 24.756 pts</strong>
-                        </div>
-                        <div class="barra-fundo">
-                            <div class="barra-progresso" style="width: 61%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="item-regiao">
-                        <div class="regiao-info">
-                            <span data-i18n="index.southeast">Sudeste</span>
-                            <strong data-i18n="index.artistPts" data-i18n-params='{"artist":"Henrique &amp; Juliano","pts":24256}'>Henrique &amp; Juliano · 24.256 pts</strong>
-                        </div>
-                        <div class="barra-fundo">
-                            <div class="barra-progresso" style="width: 60%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="item-regiao">
-                        <div class="regiao-info">
-                            <span data-i18n="index.northeast">Nordeste</span>
-                            <strong data-i18n="index.artistPts" data-i18n-params='{"artist":"Felipe Amorim","pts":17733}'>Felipe Amorim · 17.733 pts</strong>
-                        </div>
-                        <div class="barra-fundo">
-                            <div class="barra-progresso" style="width: 44%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="item-regiao">
-                        <div class="regiao-info">
-                            <span data-i18n="index.north">Norte</span>
-                            <strong data-i18n="index.artistPts" data-i18n-params='{"artist":"Henrique &amp; Juliano","pts":17155}'>Henrique &amp; Juliano · 17.155 pts</strong>
-                        </div>
-                        <div class="barra-fundo">
-                            <div class="barra-progresso" style="width: 43%;"></div>
-                        </div>
-                    </div>
+                <div class="lista-regioes" id="ranking-artistas-regiao">
+                    <p class="mensagem-dashboard" data-i18n="index.loadingArtists">Carregando artistas...</p>
                 </div>
             </article>
         </section>
@@ -416,6 +189,7 @@
     <script src="../JS/i18n.js"></script>
     <script src="../JS/translate.js"></script>
     <script src="../JS/script.js"></script>
+    <script src="../JS/dashboard.js"></script>
     <script src="../JS/menu-perfil.js"></script>
 </body>
 

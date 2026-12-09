@@ -1,168 +1,75 @@
+// Controle centralizado de acesso e identificação do perfil.
+(function () {
+    "use strict";
 
- // ============================================================
- // ARQUIVO: JS/sessao.js
- // Gerenciamento e validação da sessão do usuário
- // ============================================================
+    function normalizarTipo(tipo) {
+        var valor = String(tipo || "").trim().toLocaleLowerCase("pt-BR");
+        if (["1", "artista", "produtor musical", "produtor_musical"].includes(valor)) return "musical-producer";
+        if (["2", "produtor", "produtor eventos", "produtor de eventos", "produtor_de_eventos"].includes(valor)) return "event-producer";
+        if (["3", "administrador", "admin"].includes(valor)) return "administrator";
+        return "";
+    }
 
- function validarSessao() {
-     const email = sessionStorage.getItem("EMAIL_USUARIO");
-     const nome = sessionStorage.getItem("NOME_USUARIO");
-     const tipoUsuario = (sessionStorage.getItem("TIPO_USUARIO") || "")
-         .trim()
-         .toLowerCase();
+    function paginaPorPerfil(perfil) {
+        if (perfil === "musical-producer") return "artista.html";
+        return "produtor.html";
+    }
 
-     const b_usuario = document.getElementById("b_usuario");
+    function controlarExibicaoPorTipoUsuario() {
+        var perfil = normalizarTipo(sessionStorage.getItem("TIPO_USUARIO"));
+        var ehAdmin = perfil === "administrator";
 
-     // Só permite continuar com uma sessão válida.
-     // Não atribui um perfil padrão caso o tipo seja desconhecido.
-     if (
-         email &&
-         nome &&
-         nome.trim() !== "" &&
-         (tipoUsuario === "artista" || tipoUsuario === "produtor")
-     ) {
-         if (b_usuario) {
-             b_usuario.textContent = nome;
-         }
+        var paginaLegadaRegioes = document.body && document.body.dataset.legacyRegions === "true";
+        var perfilPermitido = document.body && document.body.dataset.allowedRole;
 
-         controlarExibicaoPorTipoUsuario();
-     } else {
-         limparDadosSessao();
-         window.location.href = "cadastro.html";
-     }
- }
+        if (paginaLegadaRegioes) {
+            if (!perfil) {
+                window.location.replace("cadastro.html");
+                return;
+            }
+            window.location.replace(paginaPorPerfil(perfil));
+            return;
+        }
 
- // ============================================================
- // CONTROLE DE EXIBIÇÃO DO PERFIL
- // ============================================================
+        if (perfilPermitido && perfil && perfil !== perfilPermitido && !ehAdmin) {
+            window.location.replace(paginaPorPerfil(perfil));
+        } else if (perfilPermitido && !perfil) {
+            window.location.replace("cadastro.html");
+        }
+    }
 
- function controlarExibicaoPorTipoUsuario() {
-     const tipoUsuario = (
-         sessionStorage.getItem("TIPO_USUARIO") || ""
-     ).trim().toLowerCase();
+    function limparSessao() {
+        sessionStorage.clear();
+        window.location.href = "cadastro.html";
+    }
 
-     const perfilValido =
-         tipoUsuario === "artista" ||
-         tipoUsuario === "produtor";
+    function atualizarDadosPerfil() {
+        var nomeUsuario = sessionStorage.getItem("NOME_USUARIO") || "Usuário";
+        var perfil = normalizarTipo(sessionStorage.getItem("TIPO_USUARIO"));
+        var nomePerfil = perfil === "musical-producer" ? "Produtor musical" :
+            perfil === "event-producer" ? "Produtor de eventos" :
+            perfil === "administrator" ? "Administrador" : "Usuário";
 
-     if (!perfilValido) {
-         document.documentElement.removeAttribute("data-perfil");
-         return;
-     }
+        document.querySelectorAll("[data-user-name]").forEach(function (el) { el.textContent = nomeUsuario; });
+        document.querySelectorAll("[data-user-initials]").forEach(function (el) {
+            el.textContent = nomeUsuario.trim().split(/\s+/).slice(0, 2)
+                .map(function (parte) { return parte.charAt(0); }).join("").toUpperCase();
+        });
+        document.querySelectorAll("[data-user-role]").forEach(function (el) { el.textContent = nomePerfil; });
+        var saudacao = document.getElementById("nome-usuario-greeting");
+        if (saudacao) saudacao.textContent = nomeUsuario;
+    }
 
-     // A barra lateral é controlada pelo arquivo
-     // JS/sidebar-perfil.js e pelo atributo data-perfil.
-     if (typeof window.aplicarPerfilSidebar === "function") {
-         window.aplicarPerfilSidebar();
-     } else {
-         document.documentElement.setAttribute(
-             "data-perfil",
-             tipoUsuario
-         );
-     }
- }
+    window.controlarExibicaoPorTipoUsuario = controlarExibicaoPorTipoUsuario;
+    window.limparSessao = limparSessao;
 
- // ============================================================
- // LIMPEZA DOS DADOS DA SESSÃO
- // ============================================================
-
- function limparDadosSessao() {
-     sessionStorage.removeItem("EMAIL_USUARIO");
-     sessionStorage.removeItem("NOME_USUARIO");
-     sessionStorage.removeItem("ID_USUARIO");
-     sessionStorage.removeItem("TIPO_USUARIO");
- }
-
- function limparSessao() {
-     limparDadosSessao();
-
-     window.location.href = "cadastro.html";
- }
-
- // ============================================================
- // ATUALIZAÇÃO DOS DADOS DO PERFIL NA INTERFACE
- // ============================================================
-
- function atualizarDadosPerfil() {
-     const nome = sessionStorage.getItem("NOME_USUARIO");
-     const nomeValido = nome && nome.trim() !== "" ? nome.trim() : "";
-
-     const tipoUsuario = (
-         sessionStorage.getItem("TIPO_USUARIO") || ""
-     ).trim().toLowerCase();
-
-     const perfilValido =
-         tipoUsuario === "artista" ||
-         tipoUsuario === "produtor";
-
-     // Não exibe "undefined", nem utiliza um nome fictício
-     // como se fosse o nome real do usuário autenticado.
-     if (!nomeValido || !perfilValido) {
-         document.querySelectorAll("[data-user-name]").forEach(
-             function (elemento) {
-                 elemento.textContent = "";
-             }
-         );
-
-         document.querySelectorAll("[data-user-initials]").forEach(
-             function (elemento) {
-                 elemento.textContent = "";
-             }
-         );
-
-         const saudacao = document.getElementById(
-             "nome-usuario-greeting"
-         );
-
-         if (saudacao) {
-             saudacao.textContent = "";
-         }
-
-         document.documentElement.removeAttribute("data-perfil");
-         return;
-     }
-
-     // Atualiza todos os componentes que exibem o nome.
-     document.querySelectorAll("[data-user-name]").forEach(
-         function (elemento) {
-             elemento.textContent = nomeValido;
-         }
-     );
-
-     // Calcula as iniciais do nome real.
-     const iniciais = nomeValido
-         .trim()
-         .split(/\s+/)
-         .filter(Boolean)
-         .slice(0, 2)
-         .map(function (parte) {
-             return parte.charAt(0);
-         })
-         .join("")
-         .toUpperCase();
-
-     document.querySelectorAll("[data-user-initials]").forEach(
-         function (elemento) {
-             elemento.textContent = iniciais;
-         }
-     );
-
-     // Atualiza a saudação da dashboard.
-     const saudacao = document.getElementById(
-         "nome-usuario-greeting"
-     );
-
-     if (saudacao) {
-         saudacao.textContent = nomeValido;
-     }
-
-     controlarExibicaoPorTipoUsuario();
- }
-
- // ============================================================
- // INICIALIZAÇÃO
- // ============================================================
-
- document.addEventListener("DOMContentLoaded", function () {
-     atualizarDadosPerfil();
- });
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+            controlarExibicaoPorTipoUsuario();
+            atualizarDadosPerfil();
+        });
+    } else {
+        controlarExibicaoPorTipoUsuario();
+        atualizarDadosPerfil();
+    }
+})();

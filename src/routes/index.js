@@ -5,4 +5,6 @@ router.get("/", function (req, res) {
     res.redirect("/Pages/home.html");
 });
 
+
+
 module.exports = router;
