@@ -1,5 +1,11 @@
+
 function formatarDataTopo(language) {
-    const locales = { pt: "pt-BR", en: "en-US", es: "es-ES" };
+    const locales = {
+        pt: "pt-BR",
+        en: "en-US",
+        es: "es-ES"
+    };
+
     const locale = locales[language] || "pt-BR";
 
     const partes = new Intl.DateTimeFormat(locale, {
@@ -29,55 +35,116 @@ function formatarDataTopo(language) {
     return texto.toLocaleUpperCase(locale);
 }
 
-async function translatePage() {
-    let language = localStorage.getItem("soundfy-language") || "pt";
+function lerParametros(element) {
+    const bruto = element.getAttribute("data-i18n-params");
+
+    if (!bruto) {
+        return undefined;
+    }
 
     try {
-        await loadLanguage(language);
+        return JSON.parse(bruto);
+    } catch (erro) {
+        console.warn("[i18n] data-i18n-params inválido:", bruto);
+        return undefined;
+    }
+}
+
+function aplicarTraducoes() {
+    document.querySelectorAll("[data-i18n]").forEach(function (element) {
+        const key = element.getAttribute("data-i18n");
+
+        if (!tExists(key)) {
+            console.warn("[i18n] chave ausente:", key);
+            return;
+        }
+
+        element.textContent = t(key, lerParametros(element));
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (element) {
+        const key = element.getAttribute("data-i18n-placeholder");
+
+        if (tExists(key)) {
+            element.placeholder = t(key);
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(function (element) {
+        const key = element.getAttribute("data-i18n-aria-label");
+
+        if (tExists(key)) {
+            element.setAttribute("aria-label", t(key));
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-label]").forEach(function (element) {
+        const key = element.getAttribute("data-i18n-label");
+
+        if (tExists(key)) {
+            element.setAttribute("label", t(key));
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-value]").forEach(function (element) {
+        const key = element.getAttribute("data-i18n-value");
+
+        if (!element.dataset.editado) {
+            element.addEventListener("input", function () {
+                element.dataset.editado = "1";
+            }, { once: true });
+        }
+
+        if (!element.dataset.editado && tExists(key)) {
+            element.value = t(key);
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-number]").forEach(function (element) {
+        element.textContent = formatNumber(
+            element.getAttribute("data-i18n-number")
+        );
+    });
+
+    document.querySelectorAll("[data-i18n-date]").forEach(function (element) {
+        element.textContent = formatarDataTopo(window.currentLanguage());
+    });
+
+    document.documentElement.lang = currentLocale();
+}
+
+async function translatePage(language) {
+    try {
+        await loadLanguage(
+            language || localStorage.getItem("soundfy-language") || "pt"
+        );
     } catch (erro) {
         console.error(erro);
         return;
     }
 
-    language = window.currentLanguage();
-
-    let elements = document.querySelectorAll("[data-i18n]");
-
-    elements.forEach(function (element) {
-        let key = element.getAttribute("data-i18n");
-        element.textContent = t(key, element.textContent);
-    });
-
-    let placeholders = document.querySelectorAll("[data-i18n-placeholder]");
-
-    placeholders.forEach(function (element) {
-        let key = element.getAttribute("data-i18n-placeholder");
-        element.placeholder = t(key, element.placeholder);
-    });
-
-    const ariaLabels = document.querySelectorAll("[data-i18n-aria-label]");
-
-    ariaLabels.forEach(function (element) {
-        const key = element.getAttribute("data-i18n-aria-label");
-        element.setAttribute("aria-label", t(key, element.getAttribute("aria-label") || ""));
-    });
-
-    document.querySelectorAll("[data-i18n-date]").forEach(function (element) {
-        element.textContent = formatarDataTopo(language);
-    });
-
-    document.documentElement.lang = language === "pt"
-        ? "pt-BR"
-        : language === "en"
-            ? "en-US"
-            : "es-ES";
+    aplicarTraducoes();
 
     window.notifyLanguageReady();
+
+    document.dispatchEvent(new CustomEvent("soundfy:languagechange", {
+        detail: {
+            language: window.currentLanguage()
+        }
+    }));
 }
 
 async function changeLanguage(language) {
-    await loadLanguage(language);
-    await translatePage();
+    await translatePage(language);
 }
+
+window.translatePage = translatePage;
+window.changeLanguage = changeLanguage;
+
+window.addEventListener("pageshow", function (evento) {
+    if (evento.persisted) {
+        translatePage();
+    }
+});
 
 translatePage();
