@@ -1,0 +1,55 @@
+/* Estilo das telas de CRUD (agenda e admin). Usa as variáveis do tema do sistema
+   (claro/escuro) de style.css; os valores depois da vírgula são só reserva. */
+.crud .crud-main { min-width: 0; }
+.crud .topo { display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.crud h1 { margin:0; font-size:24px; }
+.crud a.voltar { color: var(--roxo-claro, #9aa4ff); text-decoration:none; }
+.crud .cartao { background: var(--superficie, #181b22); border:1px solid var(--borda, #262a33); border-radius:10px; padding:20px; margin-bottom:24px; }
+.crud .cartao h3 { margin-bottom:12px; }
+.crud form { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+.crud label { display:flex; flex-direction:column; font-size:13px; gap:4px; }
+.crud input, .crud select, .crud textarea { background: var(--superficie-2, #0f1115); color: var(--texto, #e8e8ea); border:1px solid var(--borda, #333845); border-radius:6px; padding:8px; }
+.crud .crud-main button { background: var(--roxo, #5865f2); color:#fff; border:0; border-radius:6px; padding:9px 14px; cursor:pointer; }
+.crud button.sec { background: var(--superficie-2, #333845); color: var(--texto, #e8e8ea); }
+.crud button.perigo { background:#d64545; }
+.crud table { width:100%; border-collapse:collapse; }
+.crud th, .crud td { text-align:left; padding:10px; border-bottom:1px solid var(--borda, #262a33); font-size:14px; }
+.crud td.acoes { display:flex; gap:8px; }
+.crud #msg { margin:12px 0; min-height:20px; font-size:14px; }
+.crud .ok { color:#5fd38d; } .crud .erro { color:#ff7b7b; }
+
+.crud .cartao { overflow-x: auto; }
+
+.crud .com-tabs { display:flex; gap:8px; margin-bottom:20px; }
+.crud .com-tabs button[aria-pressed="false"] { background:var(--superficie-2); color:var(--texto); }
+.crud #formComunicado { grid-template-columns:1fr; }
+.crud #painelComunicados[hidden], .crud #painelUsuarios[hidden] { display:none; }
+
+/* Administração: mesma tipografia e paleta das páginas principais. */
+body.crud { font-family: "Manrope", sans-serif; }
+.crud .crud-main { max-width: 1440px; }
+.crud .crud-main h1, .crud .crud-main h3 { font-family: "Sora", sans-serif; font-weight: 600; }
+.crud .crud-main input, .crud .crud-main textarea, .crud .crud-main select, .crud .crud-main button { font: inherit; font-size: 13px; }
+.crud .crud-subtitulo { color: var(--cinza); font-size: 13px; margin-top: 8px; }
+.crud .cartao { padding: 24px; border-radius: 14px; }
+.crud .cartao h3 { font-size: 15px; margin: 0 0 20px; }
+.crud .com-tabs { width: fit-content; padding: 4px; border: 1px solid var(--borda); border-radius: 10px; background: var(--superficie); }
+.crud .com-tabs button { padding: 10px 20px; font-weight: 700; }
+.crud .com-tabs button[aria-pressed="false"] { background: transparent; color: var(--cinza); }
+.crud #formComunicado { grid-template-columns: minmax(0, 2fr) minmax(150px, 1fr); gap: 18px; }
+.crud #formComunicado .com-titulo { grid-column: 1; grid-row: 1; }
+.crud #formComunicado label:has(#comStatus) { grid-column: 2; grid-row: 1; }
+.crud #formComunicado .com-mensagem, .crud #formComunicado .com-acoes { grid-column: 1 / -1; }
+.crud .crud-main label { font-weight: 600; gap: 8px; min-width: 0; }
+.crud .crud-main input, .crud .crud-main select, .crud .crud-main textarea { padding: 11px 12px; border-radius: 8px; width: 100%; }
+.crud .crud-main textarea { resize: vertical; min-height: 100px; }
+.crud .com-acoes { display: flex; gap: 10px; justify-content: flex-end; }
+.crud #comMsg:not(:empty) { margin-top: 12px; font-size: 13px; }
+.crud th { color: var(--cinza); font-size: 12px; font-weight: 700; }
+.crud td { padding: 14px 10px; }
+.crud td.acoes { display: table-cell; white-space: nowrap; }
+.crud td.acoes button + button { margin-left: 8px; }
+.crud .com-status { display: inline-block; padding: 4px 9px; border-radius: 6px; background: var(--superficie-2); color: var(--cinza); font-size: 12px; }
+.crud .com-status.publicado { color: #35b981; }
+.crud .com-vazio { text-align: center; color: var(--cinza); padding: 24px; }
+@media(max-width: 700px) { .crud #formComunicado { grid-template-columns: 1fr; } .crud #formComunicado label:has(#comStatus) { grid-column: 1; grid-row: auto; } .crud .cartao { padding: 16px; } }
