@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="management.pageTitle">SoundFy — Painel administrativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../Style/style.css">
+    <link rel="stylesheet" href="../Style/crud.css">
+</head>
+<body class="crud" style="visibility:hidden">
+    <aside class="barra-lateral" id="barra-lateral"></aside>
+    <script src="../JS/sidebar.js"></script>
+    <main class="crud-main">
+    <div class="topo">
+        <div><h1 data-i18n="management.panel">Painel administrativo</h1><p class="crud-subtitulo" data-i18n="management.subtitle">Gerencie usuários e comunicados da plataforma.</p></div>
+        <a class="voltar" href="index.html" data-i18n="management.back">← Voltar</a>
+    </div>
+
+    <div class="com-tabs"><button type="button" id="abaUsuarios" aria-pressed="true" data-i18n="management.users">Usuários</button><button type="button" id="abaComunicados" aria-pressed="false" data-i18n="management.announcements">Comunicados</button></div>
+<section id="painelUsuarios"><div id="msg"></div>
+
+    <div class="cartao" id="cartaoEdicao" style="display:none">
+        <h3 data-i18n="management.editUser">Editar usuário</h3>
+        <form id="formUsuario">
+            <input type="hidden" id="idUsuario">
+            <label><span data-i18n="management.name">Nome</span> <input id="nome" maxlength="50" required></label>
+            <label><span data-i18n="management.email">E-mail</span> <input id="email" disabled></label>
+            <label><span data-i18n="management.phone">Telefone</span> <input id="telefone" maxlength="12"></label>
+            <label><span data-i18n="management.roleType">Tipo de perfil</span> <select id="tipo"></select></label>
+            <div style="display:flex;gap:8px;align-items:end">
+                <button type="submit" data-i18n="management.save">Salvar</button>
+                <button type="button" class="sec" id="btnCancelar" data-i18n="management.cancel">Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="cartao">
+        <table>
+            <thead><tr><th data-i18n="management.name">Nome</th><th data-i18n="management.email">E-mail</th><th data-i18n="management.phone">Telefone</th><th data-i18n="management.role">Perfil</th><th></th></tr></thead>
+            <tbody id="tabela"></tbody>
+        </table>
+    </div>
+
+    </section>
+    <section id="painelComunicados" hidden>
+      <div class="cartao"><h3 id="tituloFormCom" data-i18n="management.newAnnouncement">Novo comunicado</h3>
+      <form id="formComunicado"><input type="hidden" id="comId">
+      <label class="com-titulo"><span data-i18n="management.title">Título</span> <input id="comTitulo" required maxlength="150"></label>
+      <label class="com-mensagem"><span data-i18n="management.message">Mensagem</span> <textarea id="comMensagem" required maxlength="4000" rows="5"></textarea></label>
+      <label><span data-i18n="management.status">Status</span> <select id="comStatus"><option value="rascunho" data-i18n="management.draft">Rascunho</option><option value="publicado" data-i18n="management.published">Publicado</option></select></label>
+      <div class="com-acoes"><button type="submit" data-i18n="management.save">Salvar</button> <button type="button" class="sec" id="comCancelar" data-i18n="management.cancel">Cancelar</button></div></form>
+      <p id="comMsg" role="status"></p></div>
+      <div class="cartao"><h3 data-i18n="management.registered">Comunicados cadastrados</h3><table><thead><tr><th data-i18n="management.title">Título</th><th data-i18n="management.status">Status</th><th data-i18n="management.publication">Publicação</th><th data-i18n="management.actions">Ações</th></tr></thead><tbody id="comTabela"></tbody></table></div>
+    </section>
+    </main>
+    <script src="../JS/sessao.js"></script>
+    <script src="../JS/i18n.js"></script>
+    <script src="../JS/translate.js"></script>
+    <script src="../JS/script.js"></script>
+    <script src="../JS/admin-usuarios.js"></script>
+<script src="../JS/admin-comunicados.js"></script>
+</body>
+</html>
